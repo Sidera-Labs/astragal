@@ -2,8 +2,8 @@ partdown 2
 assembly "Double door T-astragal" {
   // why: measured with a tape on the old strip, hook at its end.
   param total_length: length = 2009.775 in 1524..2489.2 "Total length"
-  // rough: read off a tape laid beside the old strip, corrected for the camera angle, about 3/16 in either way. Keep it in the middle of the fourth piece.
-  param strike_height: length = 895.35 in 635..1143 "Strike center, from the bottom"
+  // rough: read off a tape held against the old strip, photographed square on, about 1/16 in either way. Keep it in the middle of the fourth piece.
+  param strike_height: length = 898.525 in 635..1143 "Strike center, from the bottom"
   // why: eight equal pieces keep the joints away from the strike.
   let piece = total_length / 8
 

@@ -17,7 +17,7 @@ Print the fit test first. Sections print with the wide face down and should not 
 |---|---|---|
 | Total length | 79-1/8 in | Tape measure |
 | T profile | 1-1/4 x 2 in | Photos and a phone measuring app |
-| Strike center, from the bottom | 35-1/4 in | Tape measure photo, corrected for the camera angle, about 3/16 in either way |
+| Strike center, from the bottom | 35-3/8 in | Tape measure photo taken square on (43-3/4 in down from the top), about 1/16 in either way |
 | Door thickness | 1-3/8 in | Assumed |
 
 Also needed: 25 #8 x 1-1/2 in flat-head wood screws.
