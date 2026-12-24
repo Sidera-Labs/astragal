@@ -8,7 +8,7 @@ part "Strike section" {
   or made by router, material "Pine"
 
   param length: length = 244.475 in 101.6..317.5 "Section length"
-  param strike_z: length = 117.475 in 50.8..279.4 "Strike center, from this piece's bottom"
+  param strike_z: length = 141.684 in 50.8..279.4 "Strike center, from this piece's bottom"
   param plate_h: length = 58.7375 in 50.8..82.55 "Strike plate height"
   param plate_w: length = 31.75 in 22.86..35.56 "Strike plate width on the leg"
   param plate_t: length = 5.08 in 1.27..5.588 "Strike recess depth"
