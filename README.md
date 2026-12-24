@@ -4,7 +4,7 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 
 ## Print files
 
-**Don't print the full set yet.** The fixed door has a bolt at its top, and this version has no opening for it. The fit test is fine to print.
+**The fixed door needs its own top bolt.** The old strip had one set into its leg near the top, and it broke there. This strip has a solid leg and no place for a bolt.
 
 | File | Contents | PLA, estimated |
 |---|---|---|
