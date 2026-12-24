@@ -1,0 +1,90 @@
+partdown 2
+part "Top section" {
+  material "PLA"
+  color "#f1ece1"
+  // why: the bolt's pocket takes away most of the leg up here, so this piece prints solid.
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG"
+
+  param length: length = 306.3875 in 203.2..317.5 "Cap length"
+  // rough: from photos, 0.35 to 0.5 in. The old leg ran this much higher than the cap, up to the top of the door.
+  param leg_extra: length = 11.1125 in 0..19.05 "Leg above the cap"
+  // rough: the old pocket's middle, from photos. It should line the bolt up with its old hole.
+  param plate_in: length = 19.558 in 16.51..22.86 "Bolt center, from the leg's edge"
+  param plate_gap: length = 0.3 in 0.2..1.5 "Gap around the bolt plate"
+  param pocket_low: length = 138.43 in 120..150 "Bolt pocket, down from the door's top"
+
+  // why: rounder than the other pieces, since this is where a shove on the cap bends the leg.
+  param inside_r: length = 2.5 in 0.5..3 "Inside corner radius"
+
+  use plain = part("section.part")
+  use bolt = part("flush_bolt.part")
+
+  // Same T outline as the plain pieces. x = 0 is the face with the bolt.
+  let bevel = 1.778
+  // The leg's back face, carried on through the cap. The piece lies on it while it prints.
+  // why: laid this way, the layers run along the pull of the door, so the cap can't peel off the leg. The rest of the cap is the edge strip.
+  let slope = (plain.leg_root - plain.leg_tip) / (plain.total_d - plain.cap_t)
+  let back_0 = -plain.leg_root - slope * plain.cap_t
+  let screw_y = plain.cap_t + plain.door_t / 2
+  let leg_y = plain.cap_t + 17.78
+  let leg_mid = -(plain.leg_root - (plain.leg_root - plain.leg_tip) * 17.78 / (plain.total_d - plain.cap_t)) / 2
+  let leg_top = length + leg_extra
+  let mid_y = plain.total_d - plate_in
+  let half_w = bolt.plate_w / 2 + plate_gap
+  let y0 = mid_y - half_w
+  let y1 = mid_y + half_w
+  let z0 = leg_top - pocket_low
+  let plate_low = leg_top + bolt.plate_t - bolt.plate_h
+  sketch profile on xy {
+    outline = polygon([[back_0, 0], [plain.lip_a - bevel, 0], [plain.lip_a, bevel], [plain.lip_a, plain.cap_t], [0, plain.cap_t], [0, plain.total_d], [-plain.leg_tip, plain.total_d]], corner: [0, 0, 0, 1.524, inside_r, 3.556, 0.4])
+  }
+  strip = extrude(profile, leg_top)
+
+  // The cap stops short, to clear the stop on the door frame.
+  sketch cap_end on yz(plain.lip_a + 1) {
+    clear = polygon([[-5, length], [plain.cap_t, length], [plain.cap_t, leg_top + 5], [-5, leg_top + 5]])
+  }
+  cap_stop = cut(cap_end, depth: plain.cap_w + 2)
+
+  // The bolt's pocket: right through the leg and open at the top, as on the old strip.
+  sketch pocket_plan on yz(1) {
+    opening = polygon([[y0, z0], [y1, z0], [y1, leg_top + 2], [y0, leg_top + 2]], corner: [half_w - 0.02, half_w - 0.02, 0, 0])
+  }
+  bolt_pocket = cut(pocket_plan, depth: plain.leg_root + 2)
+
+  // A shallow seat, so the lower end of the bolt's plate sits flush. It runs up past the pocket's rounded end.
+  sketch seat_plan on yz {
+    seat = slot(from: [mid_y, plate_low - plate_gap + half_w], to: [mid_y, z0 + half_w + 1], width: 2 * half_w)
+  }
+  plate_seat = cut(seat_plan, depth: bolt.plate_t + 0.1)
+  // rough: room for the end of the bolt's leaf spring, which lies just behind the plate.
+  sketch spring_plan on yz {
+    relief = rect(12, 12, center: [mid_y, z0 - 1.5], corner: 2)
+  }
+  spring_relief = cut(spring_plan, depth: bolt.plate_t + 1.8)
+
+  // why: a clearance hole, so the screw through the bolt's plate bites the door and pulls the strip tight.
+  plate_screw = hole(strip.near([0, mid_y, plate_low + 4]), at: [[0, mid_y, leg_top + bolt.plate_t - bolt.screw_down]], d: 4.5)
+
+  let slot_w = plain.key_w + 2 * plain.key_gap
+  let slot_t = plain.key_t + 2 * plain.key_gap
+  sketch slots_low on xy(plain.key_in) {
+    cap_slot = rect(slot_w, slot_t, center: [plain.lip_a - plain.cap_w / 2, plain.cap_t / 2])
+    // why: the slot's roof runs parallel to the bed, so it prints as a short bridge with no supports.
+    leg_slot = polygon([[leg_mid - slot_t / 2, leg_y - slot_w / 2], [leg_mid + slot_t / 2, leg_y - slot_w / 2], [leg_mid + slot_t / 2 + slope * slot_w, leg_y + slot_w / 2], [leg_mid - slot_t / 2, leg_y + slot_w / 2]])
+  }
+  key_slots_low = cut(slots_low, depth: plain.key_in)
+
+  let screw_low = plain.screw_inset
+  let screw_high = plate_low - 15.5
+  let screw_mid = (screw_low + screw_high) / 2
+  door_screws = hole(strip.near([0, screw_y, screw_low + 15]), at: [[0, screw_y, screw_low], [0, screw_y, screw_mid], [0, screw_y, screw_high]], d: plain.screw_d, countersink_d: plain.head_d, countersink_angle: 82 deg)
+
+  frame print_bed = place(origin: [back_0, 0, length / 2], z: [-1, slope, 0], x: [0, 0, 1])
+  frame low_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat_low = place(origin: [0, screw_y, screw_low], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_seat_mid = place(origin: [0, screw_y, screw_mid], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_seat_high = place(origin: [0, screw_y, screw_high], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_seat = place(origin: [0, mid_y, leg_top], z: [0, 0, 1], x: [1, 0, 0])
+}

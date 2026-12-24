@@ -1,0 +1,23 @@
+partdown 2
+part "Old bolt's slide" {
+  material "304 stainless"
+  color "#a39d90"
+  bought
+  designation ""
+  use home = part("flush_bolt.part")
+  let back = -home.bolt_back
+
+  // Drawn with the bolt pulled down, flush with the tab.
+  sketch bolt_plan on xy(home.plate_t) { bolt = circle(d: home.bolt_d, center: [back, 0]) }
+  bolt = extrude(bolt_plan, 33, down: true)
+  sketch rod_plan on xy(-30) { rod = circle(d: 5.5, center: [back, 0]) }
+  rod = extrude(rod_plan, 44, down: true)
+  sketch flat_plan on xy(-70) { flat = rect(2.4, 10, center: [back, 0]) }
+  flat = extrude(flat_plan, 56, down: true)
+  sketch stem_plan on yz(-4) { stem = rect(6, 2.4, center: [0, -102.5]) }
+  stem = extrude(stem_plan, home.bolt_back - 4, down: true)
+  sketch thumb_plan on yz(-1) { thumb = rect(13, 2.4, center: [0, -102.5], corner: 0.8) }
+  thumb = extrude(thumb_plan, 4, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

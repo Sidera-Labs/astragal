@@ -1,11 +1,15 @@
 partdown 2
 assembly "Double door T-astragal" {
-  // why: measured with a tape on the old strip, hook at its end.
-  param total_length: length = 2009.775 in 1524..2489.2 "Total length"
+  // why: measured with a tape along the old strip's wide cap. Its leg had already broken off at the top.
+  param total_length: length = 2009.775 in 1524..2489.2 "Total length, along the cap"
+  // rough: from photos, 0.35 to 0.5 in. The leg runs this much higher than the cap, up to the top of the fixed door.
+  param leg_extra: length = 11.1125 in 0..19.05 "Leg above the cap, at the top"
   // rough: read off a tape held against the old strip, photographed square on, about 1/16 in either way. Keep it in the middle of the fourth piece.
   param strike_height: length = 898.525 in 635..1143 "Strike center, from the bottom"
-  // why: eight equal pieces keep the joints away from the strike.
-  let piece = total_length / 8
+  // why: longer than the rest, so there's enough leg and screws below the bolt's pocket to hold it in the stress test.
+  param top_piece: length = 306.3875 in 254..309 "Top piece, along the cap"
+  // why: seven equal pieces below it keep the joints away from the strike.
+  let piece = (total_length - top_piece) / 7
 
   use section_1 = part("section.part", length: piece)
   use section_2 = part("section.part", length: piece)
@@ -14,7 +18,7 @@ assembly "Double door T-astragal" {
   use section_5 = part("section.part", length: piece)
   use section_6 = part("section.part", length: piece)
   use section_7 = part("section.part", length: piece)
-  use section_8 = part("section.part", length: piece)
+  use section_8 = part("top_section.part", length: top_piece, leg_extra: leg_extra)
 
   joint joint_1 = fixed(section_1.high_end, section_2.low_end, same_way: true)
   joint joint_2 = fixed(section_2.high_end, section_3.low_end, same_way: true)
@@ -69,8 +73,12 @@ assembly "Double door T-astragal" {
   joint screw_joint_6 = fixed(section_6.screw_seats, screws_6.head, same_way: true)
   use screws_7 = part("screw.part", copies: section_1.screw_count)
   joint screw_joint_7 = fixed(section_7.screw_seats, screws_7.head, same_way: true)
-  use screws_8 = part("screw.part", copies: section_1.screw_count)
-  joint screw_joint_8 = fixed(section_8.screw_seats, screws_8.head, same_way: true)
+  use screw_8_low = part("screw.part")
+  joint screw_joint_8_low = fixed(section_8.screw_seat_low, screw_8_low.head, same_way: true)
+  use screw_8_mid = part("screw.part")
+  joint screw_joint_8_mid = fixed(section_8.screw_seat_mid, screw_8_mid.head, same_way: true)
+  use screw_8_high = part("screw.part")
+  joint screw_joint_8_high = fixed(section_8.screw_seat_high, screw_8_high.head, same_way: true)
 
   use strike_plate = part("strike_plate.part")
   joint strike_joint = fixed(section_4.plate_seat, strike_plate.back_face, same_way: true)
@@ -78,4 +86,19 @@ assembly "Double door T-astragal" {
   joint strike_screw_joint_low = fixed(strike_plate.screw_low, strike_screw_low.head, same_way: true)
   use strike_screw_high = part("screw.part")
   joint strike_screw_joint_high = fixed(strike_plate.screw_high, strike_screw_high.head, same_way: true)
+
+  // The old bolt goes back into the top piece. Its tab lies on top of the fixed door.
+  use flush_bolt = part("flush_bolt.part")
+  joint bolt_joint = fixed(section_8.bolt_seat, flush_bolt.seat, same_way: true)
+  use bolt_slide = part("bolt_slide.part")
+  joint bolt_travel = prismatic(flush_bolt.seat, bolt_slide.seat, limit: 0..19.05, at: 19.05, same_way: true)
+  // rough: the old bolt has a leaf spring that holds it where you leave it.
+  physics bolt_hold = friction(bolt_travel, holds: 5 N)
+  // why: the top piece prints lying on its back, for strength, so the cap's far edge is a strip of its own.
+  use cap_edge = part("cap_edge.part", length: top_piece)
+  joint cap_edge_joint = fixed(section_8.low_end, cap_edge.low_end, same_way: true)
+  use plate_screw = part("bolt_screw.part")
+  joint plate_screw_joint = fixed(flush_bolt.plate_screw, plate_screw.head, same_way: true)
+  use tab_screw = part("bolt_screw.part")
+  joint tab_screw_joint = fixed(flush_bolt.tab_screw_seat, tab_screw.head, same_way: true)
 }

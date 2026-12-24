@@ -1,0 +1,46 @@
+partdown 2
+part "Old flush bolt" {
+  material "304 stainless"
+  color "#b9b4a8"
+  bought
+  designation "Your old 1/2 in flush bolt, so save it"
+
+  // rough: all sizes are scaled from photos, taking the plate as 3/4 in wide. Good to about 1/16 in.
+  param plate_h: length = 157.1625 in 139.7..177.8 "Bolt plate height, tab included"
+  param plate_w: length = 19.05 in 15.875..25.4 "Bolt plate width"
+  param plate_t: length = 1.6 in 1..3.5 "Bolt plate thickness"
+  param screw_down: length = 149.86 in 127..171 "Plate screw, down from the tab's top"
+  param tab: length = 30.48 in 22..38 "Tab over the door's top, front to back"
+  param tab_screw: length = 24.892 in 18..33 "Tab screw, from the plate's face"
+  param bolt_d: length = 12.7 in 9.525..15.875 "Bolt diameter"
+  param bolt_back: length = 11.43 in 9..16 "Bolt center, from the plate's face"
+  param throw: length = 19.05 in 9.525..25.4 "Bolt travel"
+
+  // x = 0 is the plate's front face, and z = 0 is the top of the door, under the tab.
+  let low = plate_t - plate_h
+  sketch plate_plan on yz {
+    face = slot(from: [0, low + plate_w / 2], to: [0, -30], width: plate_w) + rect(plate_w, 40, center: [0, plate_t - 20])
+  }
+  plate = extrude(plate_plan, plate_t, down: true)
+  sketch tab_plan on xy { ledge = rect(tab, plate_w, center: [-tab / 2, 0]) }
+  top_tab = extrude(tab_plan, plate_t)
+  sketch barrel_plan on xy { guide = circle(d: bolt_d + 2.5, center: [-bolt_back, 0]) }
+  barrel = extrude(barrel_plan, 35, down: true)
+
+  // The finger dish, with the slot that the thumb slide runs in.
+  sketch dish_plan on yz { shell = slot(from: [0, -68], to: [0, -125.5], width: plate_w - 1.5) }
+  dish = extrude(dish_plan, 8, down: true)
+  sketch scoop_plan on yz { hollow = slot(from: [0, -68], to: [0, -125.5], width: plate_w - 3.5) }
+  scoop = cut(scoop_plan, depth: 6.8)
+  sketch track_plan on yz { track = rect(7, 25, center: [0, -92.5]) }
+  thumb_track = cut(track_plan, depth: 9)
+
+  sketch bore_plan on xy(plate_t) { bore = circle(d: bolt_d + 0.6, center: [-bolt_back, 0]) }
+  bore = cut(bore_plan, depth: 60)
+  plate_hole = hole(plate.right, at: [[0, 0, plate_t - screw_down]], d: 4.4, countersink_d: 7.1, countersink_angle: 82 deg)
+  tab_hole = hole(top_tab.top, at: [[-tab_screw, 0, plate_t]], d: 4.4, countersink_d: 7.1, countersink_angle: 82 deg)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_screw = place(origin: [0, 0, plate_t - screw_down], z: [1, 0, 0], x: [0, 1, 0])
+  frame tab_screw_seat = place(origin: [-tab_screw, 0, plate_t], z: [0, 0, 1], x: [1, 0, 0])
+}

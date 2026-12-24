@@ -16,8 +16,14 @@
   "H": "main.total_length",
   "S": "main.strike_height",
   "root": "section.leg_root",
-  "tall": "H + 12 mm",
-  "mid": "-(6 + T / 2)"
+  "tall": "H + main.leg_extra",
+  "mid": "-(6 + T / 2)",
+  "P": "(H - main.top_piece) / 7",
+  "up": "main.top_piece",
+  "by": "section.total_d - top_section.plate_in",
+  "bx": "-flush_bolt.bolt_back",
+  "deep": "top_section.pocket_low + 6 mm",
+  "D": "section.total_d"
  },
  "design": {
   "fixed": true,
@@ -27,24 +33,24 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
@@ -53,24 +59,24 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
@@ -79,24 +85,24 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
@@ -105,24 +111,24 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
@@ -131,24 +137,24 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
@@ -157,24 +163,24 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
@@ -183,54 +189,94 @@
      "box": [
       "section.cap_w",
       "section.cap_t",
-      "H / 8"
+      "P"
      ],
      "at": [
       "section.lip_a - section.cap_w / 2",
       "C / 2",
-      "H / 16"
+      "P / 2"
      ]
     },
     {
      "box": [
       "root",
       "section.total_d - C",
-      "H / 8"
+      "P"
      ],
      "at": [
       "-root / 2",
       "(section.total_d + C) / 2",
-      "H / 16"
+      "P / 2"
      ]
     }
    ],
+   "strike_plate": [],
    "section_8": [
     {
      "box": [
-      "section.cap_w",
-      "section.cap_t",
-      "H / 8"
+      "section.lip_a + root",
+      "C",
+      "up"
      ],
      "at": [
-      "section.lip_a - section.cap_w / 2",
+      "(section.lip_a - root) / 2",
       "C / 2",
-      "H / 16"
+      "up / 2"
      ]
     },
     {
      "box": [
       "root",
-      "section.total_d - C",
-      "H / 8"
+      "D - C",
+      "up + main.leg_extra - deep"
      ],
      "at": [
       "-root / 2",
-      "(section.total_d + C) / 2",
-      "H / 16"
+      "(D + C) / 2",
+      "(up + main.leg_extra - deep) / 2"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "by - 10 - C",
+      "deep"
+     ],
+     "at": [
+      "-root / 2",
+      "(by - 10 + C) / 2",
+      "up + main.leg_extra - deep / 2"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "D - by - 10",
+      "deep"
+     ],
+     "at": [
+      "-root / 2",
+      "(D + by + 10) / 2",
+      "up + main.leg_extra - deep / 2"
      ]
     }
    ],
-   "strike_plate": []
+   "cap_edge": [
+    {
+     "box": [
+      "section.cap_w - section.lip_a - root - 1",
+      "C",
+      "up"
+     ],
+     "at": [
+      "-(section.cap_w - section.lip_a + root + 1) / 2",
+      "C / 2",
+      "up / 2"
+     ]
+    }
+   ],
+   "flush_bolt": [],
+   "bolt_slide": []
   }
  },
  "props": {
@@ -248,13 +294,49 @@
     {
      "box": [
       762,
-      "T - 0.6",
+      "by - 10 - C - 0.6",
       "tall - 12"
      ],
      "at": [
       "-root - 0.6 - 381.0",
-      "C + T / 2 + 0.3",
+      "(by - 10 + C + 0.6) / 2",
       "tall / 2 + 6"
+     ]
+    },
+    {
+     "box": [
+      753,
+      "C + T - by + 10",
+      "tall - 12"
+     ],
+     "at": [
+      "-root - 0.6 - 9 - 376.5",
+      "(C + T + by - 10) / 2",
+      "tall / 2 + 6"
+     ]
+    },
+    {
+     "box": [
+      9,
+      "C + T - by + 10",
+      "tall - 12 - deep"
+     ],
+     "at": [
+      "-root - 0.6 - 4.5",
+      "(C + T + by - 10) / 2",
+      "(tall - deep + 12) / 2"
+     ]
+    },
+    {
+     "box": [
+      9,
+      "C + T - by - 10",
+      "deep"
+     ],
+     "at": [
+      "-root - 0.6 - 4.5",
+      "(C + T + by + 10) / 2",
+      "tall - deep / 2"
      ]
     }
    ]
@@ -602,6 +684,79 @@
      ]
     }
    ]
+  },
+  "head_jamb": {
+   "fixed": true,
+   "material": "pine",
+   "color": "#efeae0",
+   "finish": "matte",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      1525,
+      "by - 7.5 - C + 14",
+      19
+     ],
+     "at": [
+      -17.5,
+      "(by - 7.5 + C - 14) / 2",
+      "tall + 3 + 9.5"
+     ]
+    },
+    {
+     "box": [
+      1525,
+      "C + T + 14 - by - 7.5",
+      19
+     ],
+     "at": [
+      -17.5,
+      "(C + T + 14 + by + 7.5) / 2",
+      "tall + 3 + 9.5"
+     ]
+    },
+    {
+     "box": [
+      "780 + bx - 7.5",
+      15,
+      19
+     ],
+     "at": [
+      "(-780 + bx - 7.5) / 2",
+      "by",
+      "tall + 3 + 9.5"
+     ]
+    },
+    {
+     "box": [
+      "745 - bx - 7.5",
+      15,
+      19
+     ],
+     "at": [
+      "(745 + bx + 7.5) / 2",
+      "by",
+      "tall + 3 + 9.5"
+     ]
+    },
+    {
+     "box": [
+      1525,
+      13,
+      9.5
+     ],
+     "at": [
+      -17.5,
+      "C - 7.5",
+      "tall - 1.75"
+     ]
+    }
+   ]
   }
  },
  "grips": {
@@ -692,6 +847,46 @@
      "ramp": 0.3,
      "reach": 420,
      "button": "Open the door"
+    }
+   ]
+  },
+  {
+   "title": "Top bolt",
+   "seconds": 5,
+   "expect": [],
+   "inputs": [
+    "1.25 in <= section.door_t <= 1.75 in"
+   ],
+   "camera": {
+    "from": [
+     52,
+     -6
+    ],
+    "at": [
+     0,
+     30,
+     "tall - 60"
+    ],
+    "span": 420
+   },
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 2.4,
+     "push": [
+      "door",
+      -712,
+      "mid + T / 2 + 70",
+      "S"
+     ],
+     "force": [
+      0,
+      "-5 N",
+      0
+     ],
+     "ramp": 0.3,
+     "reach": 700,
+     "button": "Close the door"
     }
    ]
   },

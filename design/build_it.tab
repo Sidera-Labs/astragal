@@ -9,13 +9,23 @@
    "parts": [
     "section.part",
     "strike_section.part",
+    "top_section.part",
+    "cap_edge.part",
     "strike_plate.part",
     "key.part"
    ],
-   "note": "About {grams as mass}, for: {parts}. Have a second spool ready, since the test piece takes some too.",
+   "note": "About {grams as mass}, for: {parts}. Get two 1 kg spools, since the test piece takes some too.",
    "inputs": [
     "material = PLA or PETG"
    ]
+  },
+  {
+   "name": "Super glue gel",
+   "note": "For the thin edge strip on the top piece."
+  },
+  {
+   "name": "Construction adhesive, small tube",
+   "note": "For the thin rib beside the bolt. Pick one that says it's for wood and plastic."
   },
   {
    "name": "Paintable filler",
@@ -31,25 +41,31 @@
  ],
  "tools": [
   "Drill",
-  "3/32 in drill bit",
+  "3/32 in and 5/64 in drill bits",
   "#2 Phillips screwdriver",
   "Tape measure",
   "Pencil",
-  "Level"
+  "Level",
+  "Masking tape"
  ],
  "inputs": [
   "60 in <= main.total_length <= 98 in",
   "section.screw_d = 0.1875 in",
-  "1.25 in <= section.door_t <= 1.75 in"
+  "1.25 in <= section.door_t <= 1.75 in",
+  "11.75 in <= main.top_piece <= 12.1 in"
  ],
  "before": [
   {
-   "title": "Check the length and strike height",
-   "note": "Measure the fixed door's edge from top to bottom. The strip is {main.total_length as length} long, so it should fit with a little room at each end.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nIf either is off, change Total length or Strike center before you print."
+   "title": "Check the heights",
+   "note": "Measure the fixed door's edge from top to bottom. It should be about {main.total_length + main.leg_extra as length}. The strip's wide cap is {main.total_length as length} long, and the leg stands {main.leg_extra as length} higher, level with the top of the door.\nThe door frame has a stop that hangs down over the doors. The cap ends below it, so measure how far the stop comes down past the top of the fixed door. It should be less than {main.leg_extra as length}.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nIf any of these is off, change Total length, Leg above the cap or Strike center before you print."
   },
   {
    "title": "Print the fit test and try it",
    "note": "It's a separate file: a 5 in slice of the strip, one strike plate and one key.\nHold the slice on the fixed door's edge and close the other door gently. The cap should lie flat on both doors, and the leg shouldn't rub.\nThe latch should drop into the plate. The plate should sit flush, and the key should slide in by hand.\nFix any size that's off before you print the rest."
+  },
+  {
+   "title": "Print the top piece and try the bolt",
+   "note": "Print the top piece by itself first. Set your old bolt in its pocket from the front. The plate should sit flush, and the slide should move freely.\nHold the piece on the door with the leg level with the door's top. The bolt's tab should lie on the top of the door, and the back of the bolt should drop into its old groove in the door's edge.\nClose the fixed door and slide the bolt up. It should go into its old hole in the frame.\nIf the bolt is off, change Bolt center, from the leg's edge, or the bolt's sizes, and print it again."
   }
  ],
  "making": [
@@ -64,7 +80,7 @@
    "steps": [
     {
      "title": "Print the strip pieces",
-     "note": "The wide face goes down on the plate, with the leg standing up. They shouldn't need supports.\nAll the parts fit on one plate. If your spool is short, split them over two prints.",
+     "note": "The wide face goes down on the plate, with the leg standing up. They shouldn't need supports.\nIf a spool might run out partway, split them over more prints.",
      "do": {
       "tool": "printer_3d"
      }
@@ -79,12 +95,30 @@
      }
     }
    ]
+  },
+  {
+   "parts": [
+    "top_section.part",
+    "cap_edge.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the top piece and its edge strip",
+     "note": "The top piece lies on its back, with the bolt's pocket facing up, and it prints solid. Keep it that way, since it's much weaker printed face down.\nThe edge strip lies on its joint face. Neither should need supports.\nRub the top piece's lower end flat on 120 grit paper, like the others.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
   }
  ],
  "steps": [
   {
    "title": "Take off the old strip",
-   "note": "Back out its screws, and scrape the door's edge clean.\nLay the new pieces out in order. The one with the strike recess is fourth from the bottom."
+   "note": "Save the old top bolt, since it goes back in. Back out the strip's screws, and scrape the door's edge clean.\nLay the new pieces out in order. The one with the strike recess is fourth from the bottom."
   },
   {
    "title": "Screw on the bottom piece",
@@ -210,8 +244,8 @@
    ]
   },
   {
-   "title": "Carry on to the top",
-   "note": "Add the last four pieces the same way. If the top one is too long, trim it with a fine saw.",
+   "title": "Carry on up the door",
+   "note": "Add the next three pieces the same way.",
    "moves": [
     {
      "add": "cap_key_4",
@@ -278,7 +312,31 @@
      "from": "+x",
      "by": "screw",
      "with": "cordless"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Glue the edge strip on",
+   "note": "Lay the top piece and its thin edge strip face down on a flat table, with their lower ends even.\nRun a line of super glue gel along the joint, press them together, and tape them until the glue sets.\nWipe off any glue that squeezes out.",
+   "moves": [
+    {
+     "add": "cap_edge",
+     "on": "section_8",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Clean out the bolt's groove",
+   "note": "The old bolt sat partly in a groove in the edge of the door, near the top.\nScrape out loose wood, old paint and glue, so the bolt can lie in it again.",
+   "show": [
+    "section_7"
+   ]
+  },
+  {
+   "title": "Add the top piece",
+   "note": "Swing the fixed door open, so you can reach its top.\nPut construction adhesive on the back of the thin rib beside the pocket. Keep it out of the groove.\nSlide the piece down onto its keys. The leg's top should come level with the top of the door.\nDrill 3/32 in pilot holes and drive the three screws.",
+   "moves": [
     {
      "add": "cap_key_7",
      "on": "section_7",
@@ -295,7 +353,21 @@
      "from": "+z"
     },
     {
-     "add": "screws_8",
+     "add": "screw_8_low",
+     "on": "section_8",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "screw_8_mid",
+     "on": "section_8",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "screw_8_high",
      "on": "section_8",
      "from": "+x",
      "by": "screw",
@@ -304,8 +376,46 @@
    ]
   },
   {
+   "title": "Put the old bolt back",
+   "note": "Pull the bolt's slide down, and set the bolt into the pocket from the front. Its tab goes over the top of the door.\nDrill 5/64 in pilot holes. Put one long screw through the lower end of the bolt's plate, through the strip and into the door. This one helps hold the strip, so don't leave it out.\nPut the other through the tab, down into the top of the door.",
+   "moves": [
+    {
+     "add": [
+      "flush_bolt",
+      "bolt_slide"
+     ],
+     "on": "section_8",
+     "from": "+x"
+    },
+    {
+     "add": "plate_screw",
+     "on": "flush_bolt",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "tab_screw",
+     "on": "flush_bolt",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Try the bolt",
+   "note": "Leave the door open until the adhesive has set.\nThen close the fixed door and slide the bolt up into its hole in the frame. The door should stay put when you push it.\nClose the other door and check that it doesn't rub on the bolt.",
+   "show": [
+    "bolt_slide"
+   ]
+  },
+  {
    "title": "Fill, sand and paint",
-   "note": "Fill the joints, let the filler dry, and sand with 120 then 220 grit. Prime and paint.\nKeep paint out of the latch opening.\nLook the strip over now and then, and replace any piece that cracks or droops."
+   "note": "Fill the joints, let the filler dry, and sand with 120 then 220 grit. Prime and paint.\nKeep paint out of the latch opening and off the bolt.\nLook the strip over now and then, and replace any piece that cracks or droops."
   }
+ ],
+ "flexible": [
+  "bolt_slide"
  ]
 }

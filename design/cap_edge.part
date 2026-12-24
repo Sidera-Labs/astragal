@@ -1,0 +1,23 @@
+partdown 2
+part "Cap edge strip" {
+  material "PLA"
+  color "#f1ece1"
+  made by print(walls: 6, infill: 40)
+  or made by print(walls: 6, infill: 40), material "PETG"
+
+  // The far edge of the top piece's cap, over the fixed door. It carries almost no load, and it's glued on.
+  use plain = part("section.part")
+  param length: length = 306.3875 in 203.2..317.5 "Length"
+  param glue_gap: length = 0.1 in 0..0.4 "Glue gap"
+  let bevel = 1.778
+  let edge_l = plain.lip_a - plain.cap_w
+  let slope = (plain.leg_root - plain.leg_tip) / (plain.total_d - plain.cap_t)
+  let join_low = -plain.leg_root - slope * plain.cap_t - glue_gap
+  let join_high = -plain.leg_root - glue_gap
+  sketch profile on xy {
+    outline = polygon([[edge_l + bevel, 0], [join_low, 0], [join_high, plain.cap_t], [edge_l, plain.cap_t], [edge_l, bevel]], corner: [0, 0, 0, 1.524, 0])
+  }
+  strip = extrude(profile, length)
+  frame print_bed = place(origin: [join_low, 0, length / 2], z: [1, -slope, 0], x: [0, 0, 1])
+  frame low_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
