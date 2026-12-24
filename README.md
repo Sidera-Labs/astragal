@@ -4,7 +4,7 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 
 ## Print files
 
-**Measure the old bolt before printing the top piece.** Its pocket was sized from photos and leaves only 0.3 mm around the bolt's plate. Print the top piece and try the bolt in it before printing the rest.
+**Print the top piece and try the old bolt in it before printing the rest.** The bolt's plate was measured, but its back and the notch in the top of the door were scaled from photos, and the pocket leaves only 0.3 mm on each side of the plate.
 
 | File | Contents | PLA, estimated |
 |---|---|---|
@@ -20,8 +20,11 @@ Print the fit test first. Plain sections print with the wide face down. The top 
 | Size | Value | Source |
 |---|---|---|
 | Total length, along the wide cap | 79-1/8 in | Tape measure |
-| Leg above the cap, at the top | 7/16 in | Photos, 0.35 to 0.5 in |
-| Old bolt's plate | 3/4 x 6-3/16 in | Photos, about 1/16 in either way |
+| Fixed door's edge, top to bottom | 79-7/16 in | Tape measure |
+| Leg above the cap, at the top | 5/16 in | The door's edge less the cap |
+| Old bolt's plate | 3/4 x 6 in, lower screw 5-3/4 in down | Measured |
+| Notch in the door's top for the bolt's tab | 1/8 in deep | Photo, about 1/16 in either way |
+| Door frame's stop, past the door's top | 1/8 in | Photo; must be under 5/16 in |
 | T profile | 1-1/4 x 2 in | Photos and a phone measuring app |
 | Strike center, from the bottom | 35-3/8 in | Tape measure photo taken square on (43-3/4 in down from the top), about 1/16 in either way |
 | Door thickness | 1-3/8 in | Assumed |
@@ -49,7 +52,7 @@ Also needed: 13 #8 x 1-1/2 in flat-head wood screws, plus 12 spares in case the 
 
 - Not for fire-rated doors, and not a security part.
 - PLA softens in heat, so keep it out of hot sun.
-- The top section only just reaches the 3x target (100 lb push), and only with the screw through the lower end of the bolt's plate. Without that screw it falls to about 2.3x.
+- The top section reaches about 3.2x against a 3x target (100 lb push), with or without the screw through the lower end of the bolt's plate. That is a small margin, and the screw is still needed to hold the bolt.
 - The plain sections rely on the glue. The estimate is about 4.6x with a full glue bond, and 1.6x, below the target, with the middle screw alone. It assumes that the glue doesn't let go, and gives the brads no credit.
 - Strength figures in the design are simulation estimates. Slams, brads, the glue bond itself, screw pull-out and long-term wear were not tested.
 - Have someone qualified check the design before it is used.

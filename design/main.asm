@@ -2,8 +2,8 @@ partdown 2
 assembly "Double door T-astragal" {
   // why: measured with a tape along the old strip's wide cap. Its leg had already broken off at the top.
   param total_length: length = 2009.775 in 1524..2489.2 "Total length, along the cap"
-  // rough: from photos, 0.35 to 0.5 in. The leg runs this much higher than the cap, up to the top of the fixed door.
-  param leg_extra: length = 11.1125 in 0..19.05 "Leg above the cap, at the top"
+  // why: the fixed door's edge measures 79-7/16 in, and the cap 79-1/8 in. The leg makes up the rest.
+  param leg_extra: length = 7.9375 in 0..19.05 "Leg above the cap, at the top"
   // rough: read off a tape held against the old strip, photographed square on, about 1/16 in either way. Keep it in the middle of the fourth piece.
   param strike_height: length = 898.525 in 635..1143 "Strike center, from the bottom"
   // why: longer than the rest, so there's enough leg and screws below the bolt's pocket to hold it in the stress test.
@@ -88,7 +88,7 @@ assembly "Double door T-astragal" {
   use strike_screw_high = part("screw.part")
   joint strike_screw_joint_high = fixed(strike_plate.screw_high, strike_screw_high.head, same_way: true)
 
-  // The old bolt goes back into the top piece. Its tab lies on top of the fixed door.
+  // The old bolt goes back into the top piece. Its tab lies in the notch in the top of the fixed door.
   use flush_bolt = part("flush_bolt.part")
   joint bolt_joint = fixed(section_8.bolt_seat, flush_bolt.seat, same_way: true)
   use bolt_slide = part("bolt_slide.part")

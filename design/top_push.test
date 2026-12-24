@@ -11,19 +11,22 @@
   "top_section.inside_r",
   "section.lip_a",
   "section.cap_t",
-  "flush_bolt.screw_down"
+  "flush_bolt.screw_down",
+  "top_section.tab_notch",
+  "flush_bolt.plate_h",
+  "top_section.pocket_w"
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1xmqe632166136261;axis=z;parts=2joh2,1,0 8gfov,1,0 czyni,13,3 flll8,1,1 hao0v,6,1 losb3,1,1 lwf98,1,1 opdbo,2,1 opphb,14,2;czyni:contact=-12.8,11.1,-12.8,-12.8,-12.8,0,0,0 0,50.8,27.5,27.5,27.5,36,36,36 0,317.5,21.2,81.7,142.2,29.6,90.1,150.7;flll8:contact=-12.8,11.1,-12.8,0 0,50.8,21.7,40.8 0,317.5,162,317.5;hao0v:contact=-12.8,11.1,-12.8,11.1 0,50.8,0,50.8 0,317.5,0,0;losb3:contact=-12.8,11.1,-12.8,-1 0,50.8,24.7,37.7 0,317.5,210.5,317.5;lwf98:contact=-12.8,11.1,-12.8,-12 0,50.8,0,14.3 0,317.5,0,306.4;opdbo:contact=-12.8,11.1,-12.8,0 0,50.8,27.8,34.6 0,317.5,165.8,172.6;opphb:contact=-12.8,11.1,-11.1,-7.8,-3,1.6 0,50.8,4.8,25.7,9.5,38.4 0,317.5,0,0,12.7,12.7;czyni:material=1018 steel;flll8:material=304 stainless;opdbo:material=1018 steel;hao0v:material=PLA;lwf98:material=PLA;section_8.length=306.3875;section_8.leg_extra=11.1125;top_section.pocket_low=138.43;top_section.plate_in=19.558;top_section.inside_r=2.5;section.lip_a=11.1125;section.cap_t=14.2875;flush_bolt.screw_down=149.86;#=g0h7ye",
+  "loads": "source=d170zxqh2166136261;axis=z;parts=2joh2,1,0 8gfov,1,0 czyni,13,3 flll8,1,1 hao0v,6,1 losb3,1,1 lwf98,1,1 opdbo,2,1 opphb,14,2;czyni:contact=-12.8,11.1,-12.8,-12.8,-12.8,0,0,0 0,50.8,27.5,27.5,27.5,36,36,36 0,314.3,21.2,80.9,140.6,29.6,89.3,149.1;flll8:contact=-12.8,11.1,-12.8,0 0,50.8,21.7,40.8 0,314.3,160.4,312.8;hao0v:contact=-12.8,11.1,-12.8,11.1 0,50.8,0,50.8 0,314.3,0,0;losb3:contact=-12.8,11.1,-12.8,-1 0,50.8,24.7,37.7 0,314.3,208.2,314.3;lwf98:contact=-12.8,11.1,-12.8,-12 0,50.8,0,14.3 0,314.3,0,306.4;opdbo:contact=-12.8,11.1,-12.8,0 0,50.8,27.8,34.6 0,314.3,163.3,170.1;opphb:contact=-12.8,11.1,-11.1,-7.8,-3,1.6 0,50.8,4.8,25.7,9.5,38.4 0,314.3,0,0,12.7,12.7;czyni:material=1018 steel;flll8:material=304 stainless;opdbo:material=1018 steel;hao0v:material=PLA;lwf98:material=PLA;section_8.length=306.3875;section_8.leg_extra=7.9375;top_section.pocket_low=132.5563;top_section.plate_in=19.558;top_section.inside_r=2.5;section.lip_a=11.1125;section.cap_t=14.2875;flush_bolt.screw_down=146.05;top_section.tab_notch=3.175;flush_bolt.plate_h=152.4;top_section.pocket_w=18.4;#=1dxhhgj",
   "touches": "0=1;0:czyni=1;1=1;1:czyni=1;2=1;2:czyni=1;3=1;3:flll8=1;3:opdbo=1;4=0;5=0",
   "strength": "formed=",
-  "answer": "source=d1xmqe632166136261;axis=z;solid=1638602392;strength=2758951071;up=[0,0,1];asked=1282038988;seconds=31",
-  "edges": "19jdtjm=y 14.29~49.2 0~50.43 near min0:31.26 max1:33.24|bolt_pocket concave [-1,0,0] from [-10.8,31.26,179.07] to [-1.7,41.07,188.88] 0t7z-o4ff-128-qw5j-@3ism|plate_screw hole [-1,0,0] from [-10.95,28.99,166.99] to [-1.7,33.49,171.49] 0t7z-lpm3-309-@48fk"
+  "answer": "source=d170zxqh2166136261;axis=z;solid=564078142;strength=2758951071;up=[0,0,1];asked=2082265161;seconds=26",
+  "edges": "blcms=y 14.29~49.2 0~50.43 near min0:31.26 max1:33.24|bolt_pocket concave [-1,0,0] from [-10.8,31.26,178.59] to [-1.7,40.44,187.77] 0t7z-o4ff-140-gpbj-@3ism|plate_screw hole [-1,0,0] from [-10.98,28.49,163.95] to [-1.7,33.99,169.45] 0t7z-lpm3-308-@48fk"
  },
  "partBox": [
   [-12.84,0,0],
-  [11.11,50.8,317.5]
+  [11.11,50.8,314.32]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -32,31 +35,31 @@
   {
    "name": "Lower screw",
    "faces": [
-    "door_screws hole [1,0,0] from [-10.92,29.37,23.02] to [-2.52,34.13,27.78] 0t7z-kx01-308-8yhy-66zb-@2uwf"
+    "door_screws hole [1,0,0] from [-10.92,29.37,23.02] to [-2.52,34.13,27.78] 0t7z-kx01-308-v0vg-3o1d-@2uwf"
    ]
   },
   {
    "name": "Middle screw",
    "faces": [
-    "door_screws hole [1,0,0] from [-10.92,29.37,83.54] to [-2.52,34.13,88.3] 0t7z-beti-308-qt8m-66zb-@81tk"
+    "door_screws hole [1,0,0] from [-10.92,29.37,82.74] to [-2.52,34.13,87.51] 0t7z-beti-308-qt8m-3o1d-@81tk"
    ]
   },
   {
    "name": "Upper screw",
    "faces": [
-    "door_screws hole [1,0,0] from [-10.92,29.37,144.06] to [-2.52,34.13,148.82] 0t7z-bqqz-308-8yhy-qt8m-@t66l"
+    "door_screws hole [1,0,0] from [-10.92,29.37,142.47] to [-2.52,34.13,147.23] 0t7z-bqqz-308-v0vg-qt8m-@t66l"
    ]
   },
   {
    "name": "Bolt plate screw",
    "faces": [
-    "plate_screw hole [-1,0,0] from [-10.95,28.99,166.99] to [-1.7,33.49,171.49] 0t7z-lpm3-309-@48fk"
+    "plate_screw hole [-1,0,0] from [-10.98,28.49,163.95] to [-1.7,33.99,169.45] 0t7z-lpm3-308-@48fk"
    ]
   },
   {
    "name": "Door edge",
    "faces": [
-    "strip flat [-1,0.07,0] from [-12.84,0,0] to [-9.55,50.43,317.5] 0t7z-lpm3-82-@ak08"
+    "strip flat [-1,0.07,0] from [-12.84,0,0] to [-9.55,50.43,314.32] 0t7z-lpm3-83-@ak08"
    ],
    "rests": true,
    "between": {
@@ -68,7 +71,7 @@
   {
    "name": "Door pushing",
    "faces": [
-    "strip flat [0,1,0] from [2.5,14.29,0] to [9.59,14.29,306.39] 0t7z-s0yb-100-esiw-@sxsz"
+    "strip flat [0,1,0] from [2.5,14.29,0] to [9.59,14.29,306.39] 0t7z-s0yb-100-xds3-@sxsz"
    ],
    "newtons": [0,-444.822162,0]
   }

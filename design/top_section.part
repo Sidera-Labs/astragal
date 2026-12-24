@@ -7,12 +7,18 @@ part "Top section" {
   or made by print(walls: 6, infill: 100), material "PETG"
 
   param length: length = 306.3875 in 203.2..317.5 "Cap length"
-  // rough: from photos, 0.35 to 0.5 in. The old leg ran this much higher than the cap, up to the top of the door.
-  param leg_extra: length = 11.1125 in 0..19.05 "Leg above the cap"
+  // why: the leg ends level with the top of the door, which was measured.
+  param leg_extra: length = 7.9375 in 0..19.05 "Leg above the cap"
   // rough: the old pocket's middle, from photos. It should line the bolt up with its old hole.
   param plate_in: length = 19.558 in 16.51..22.86 "Bolt center, from the leg's edge"
   param plate_gap: length = 0.3 in 0.2..1.5 "Gap around the bolt plate"
-  param pocket_low: length = 138.43 in 120..150 "Bolt pocket, down from the door's top"
+  // why: only the thin plate needs the full width. The rest of the bolt is narrower, so the leg can stay thicker behind the plate.
+  param pocket_w: length = 18.4 in 17.5..19.65 "Bolt pocket width, behind the plate"
+  // rough: scaled from a photo of the top of the door. The bolt's tab sits down in this notch, so the whole bolt sits this much lower than the door's top.
+  param tab_notch: length = 3.175 in 0..6.35 "Notch in the door's top, for the bolt's tab"
+  // why: the notch's depth is only good to about 1/16 in, so the bolt can also go this much lower.
+  param plate_play: length = 1.5875 in 0..3.175 "Extra room under the bolt plate"
+  param pocket_low: length = 132.55625 in 120..150 "Bolt pocket, down from the bolt's tab"
 
   // why: rounder than the other pieces, since this is where a shove on the cap bends the leg.
   param inside_r: length = 2.5 in 0.5..3 "Inside corner radius"
@@ -32,10 +38,12 @@ part "Top section" {
   let leg_top = length + leg_extra
   let mid_y = plain.total_d - plate_in
   let half_w = bolt.plate_w / 2 + plate_gap
-  let y0 = mid_y - half_w
-  let y1 = mid_y + half_w
-  let z0 = leg_top - pocket_low
-  let plate_low = leg_top + bolt.plate_t - bolt.plate_h
+  let half_p = pocket_w / 2
+  let y0 = mid_y - half_p
+  let y1 = mid_y + half_p
+  let tab_z = leg_top - tab_notch
+  let z0 = tab_z - pocket_low
+  let plate_low = tab_z + bolt.plate_t - bolt.plate_h
   sketch profile on xy {
     outline = polygon([[back_0, 0], [plain.lip_a - bevel, 0], [plain.lip_a, bevel], [plain.lip_a, plain.cap_t], [0, plain.cap_t], [0, plain.total_d], [-plain.leg_tip, plain.total_d]], corner: [0, 0, 0, 1.524, inside_r, 3.556, 0.4])
   }
@@ -49,23 +57,28 @@ part "Top section" {
 
   // The bolt's pocket: right through the leg and open at the top, as on the old strip.
   sketch pocket_plan on yz(1) {
-    opening = polygon([[y0, z0], [y1, z0], [y1, leg_top + 2], [y0, leg_top + 2]], corner: [half_w - 0.02, half_w - 0.02, 0, 0])
+    opening = polygon([[y0, z0], [y1, z0], [y1, leg_top + 2], [y0, leg_top + 2]], corner: [half_p - 0.02, half_p - 0.02, 0, 0])
   }
   bolt_pocket = cut(pocket_plan, depth: plain.leg_root + 2)
+  // why: the bolt's tab is as wide as its plate, and it sits down between the two sides of the leg, so the pocket is full width there.
+  sketch tab_plan on yz(1) {
+    tab_room = rect(2 * half_w, tab_notch + plate_play + 3, center: [mid_y, leg_top + 1 - (tab_notch + plate_play + 1) / 2])
+  }
+  tab_slot = cut(tab_plan, depth: plain.leg_root + 2)
 
-  // A shallow seat, so the lower end of the bolt's plate sits flush. It runs up past the pocket's rounded end.
+  // A shallow seat, so the bolt's plate sits flush. It runs all the way up.
   sketch seat_plan on yz {
-    seat = slot(from: [mid_y, plate_low - plate_gap + half_w], to: [mid_y, z0 + half_w + 1], width: 2 * half_w)
+    seat = slot(from: [mid_y, plate_low - plate_play - plate_gap + half_w], to: [mid_y, leg_top + half_w + 2], width: 2 * half_w)
   }
   plate_seat = cut(seat_plan, depth: bolt.plate_t + 0.1)
   // rough: room for the end of the bolt's leaf spring, which lies just behind the plate.
   sketch spring_plan on yz {
-    relief = rect(12, 12, center: [mid_y, z0 - 1.5], corner: 2)
+    relief = rect(9, 12, center: [mid_y, z0 - 1.5], corner: 4)
   }
   spring_relief = cut(spring_plan, depth: bolt.plate_t + 1.8)
 
-  // why: a clearance hole, so the screw through the bolt's plate bites the door and pulls the strip tight.
-  plate_screw = hole(strip.near([0, mid_y, plate_low + 4]), at: [[0, mid_y, leg_top + bolt.plate_t - bolt.screw_down]], d: 4.5)
+  // why: a loose hole, so the screw through the bolt's plate bites the door and pulls the strip tight, even if the notch is a little deeper or shallower.
+  plate_screw = hole(strip.near([0, mid_y, plate_low + 4]), at: [[0, mid_y, tab_z + bolt.plate_t - bolt.screw_down]], d: 5.5)
 
   let slot_w = plain.key_w + 2 * plain.key_gap
   let slot_t = plain.key_t + 2 * plain.key_gap
@@ -86,5 +99,5 @@ part "Top section" {
   frame screw_seat_low = place(origin: [0, screw_y, screw_low], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_seat_mid = place(origin: [0, screw_y, screw_mid], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_seat_high = place(origin: [0, screw_y, screw_high], z: [1, 0, 0], x: [0, 1, 0])
-  frame bolt_seat = place(origin: [0, mid_y, leg_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [0, mid_y, tab_z], z: [0, 0, 1], x: [1, 0, 0])
 }

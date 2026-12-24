@@ -22,8 +22,12 @@
   "up": "main.top_piece",
   "by": "section.total_d - top_section.plate_in",
   "bx": "-flush_bolt.bolt_back",
-  "deep": "top_section.pocket_low + 6 mm",
-  "D": "section.total_d"
+  "deep": "top_section.pocket_low + top_section.tab_notch + 6 mm",
+  "D": "section.total_d",
+  "N": "top_section.tab_notch",
+  "G": "0.3125 in",
+  "W": "0.125 in",
+  "nx": "33 - root - 9.6"
  },
  "design": {
   "fixed": true,
@@ -307,12 +311,36 @@
      "box": [
       753,
       "C + T - by + 10",
-      "tall - 12"
+      "tall - 12 - N"
      ],
      "at": [
       "-root - 0.6 - 9 - 376.5",
       "(C + T + by - 10) / 2",
-      "tall / 2 + 6"
+      "(tall - N + 12) / 2"
+     ]
+    },
+    {
+     "box": [
+      753,
+      "C + T - by - 10",
+      "N"
+     ],
+     "at": [
+      "-root - 0.6 - 9 - 376.5",
+      "(C + T + by + 10) / 2",
+      "tall - N / 2"
+     ]
+    },
+    {
+     "box": [
+      "753 - nx",
+      20,
+      "N"
+     ],
+     "at": [
+      "-root - 0.6 - 9 - nx - (753 - nx) / 2",
+      "by",
+      "tall - N / 2"
      ]
     },
     {
@@ -705,7 +733,7 @@
      "at": [
       -17.5,
       "(by - 7.5 + C - 14) / 2",
-      "tall + 3 + 9.5"
+      "tall + G + 9.5"
      ]
     },
     {
@@ -717,7 +745,7 @@
      "at": [
       -17.5,
       "(C + T + 14 + by + 7.5) / 2",
-      "tall + 3 + 9.5"
+      "tall + G + 9.5"
      ]
     },
     {
@@ -729,7 +757,7 @@
      "at": [
       "(-780 + bx - 7.5) / 2",
       "by",
-      "tall + 3 + 9.5"
+      "tall + G + 9.5"
      ]
     },
     {
@@ -741,19 +769,19 @@
      "at": [
       "(745 + bx + 7.5) / 2",
       "by",
-      "tall + 3 + 9.5"
+      "tall + G + 9.5"
      ]
     },
     {
      "box": [
       1525,
       13,
-      9.5
+      "G + W"
      ],
      "at": [
       -17.5,
       "C - 7.5",
-      "tall - 1.75"
+      "tall + (G - W) / 2"
      ]
     }
    ]

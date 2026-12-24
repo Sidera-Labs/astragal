@@ -67,7 +67,7 @@
  "before": [
   {
    "title": "Check the heights",
-   "note": "Measure the fixed door's edge from top to bottom. It should be about {main.total_length + main.leg_extra as length}. The strip's wide cap is {main.total_length as length} long, and the leg stands {main.leg_extra as length} higher, level with the top of the door.\nThe door frame has a stop that hangs down over the doors. The cap ends below it, so measure how far the stop comes down past the top of the fixed door. It should be less than {main.leg_extra as length}.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nIf any of these is off, change Total length, Leg above the cap or Strike center before you print."
+   "note": "Your fixed door's edge is {main.total_length + main.leg_extra as length} from top to bottom, so the strip is made that tall. The wide cap is {main.total_length as length} long and stops {main.leg_extra as length} below the top of the door, to clear the stop on the frame.\nIn your photo the stop hangs down only about 1/8 in past the top of the door. Close the fixed door and check that it's less than {main.leg_extra as length}.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nMeasure the notch in the top of the door, where the bolt's tab sat. It's set at {top_section.tab_notch as length} deep, from your photo. Within 1/16 in either way is fine.\nIf any of these is off, change Total length, Leg above the cap, Strike center or the notch before you print."
   },
   {
    "title": "Print the fit test and try it",
@@ -79,7 +79,7 @@
   },
   {
    "title": "Print the top piece and try the bolt",
-   "note": "Print the top piece by itself first. Set your old bolt in its pocket from the front. The plate should sit flush, and the slide should move freely.\nHold the piece on the door with the leg level with the door's top. The bolt's tab should lie on the top of the door, and the back of the bolt should drop into its old groove in the door's edge.\nClose the fixed door and slide the bolt up. It should go into its old hole in the frame.\nIf the bolt is off, change Bolt center, from the leg's edge, or the bolt's sizes, and print it again."
+   "note": "Print the top piece by itself first. Set your old bolt in its pocket from the front. The plate should sit flush, and the slide should move freely.\nHold the piece on the door with the leg level with the door's top. The bolt's tab should drop into the notch in the top of the door, and the back of the bolt should drop into its old groove in the door's edge.\nClose the fixed door and slide the bolt up. It should go into its old hole in the frame.\nIf the bolt is off, change Bolt center, from the leg's edge, or the bolt's sizes, and print it again."
   }
  ],
  "making": [
@@ -448,7 +448,7 @@
   },
   {
    "title": "Clean out the bolt's groove",
-   "note": "The old bolt sat partly in a groove in the edge of the door, near the top.\nScrape out loose wood, old paint and glue, so the bolt can lie in it again.",
+   "note": "The old bolt sat partly in a groove in the edge of the door, near the top.\nScrape loose wood, old paint and glue out of the groove, and out of the notch in the top of the door, so the bolt can lie in them again.",
    "show": [
     "section_7"
    ]
@@ -497,7 +497,7 @@
   },
   {
    "title": "Put the old bolt back",
-   "note": "Pull the bolt's slide down, and set the bolt into the pocket from the front. Its tab goes over the top of the door.\nDrill 5/64 in pilot holes. Put one long screw through the lower end of the bolt's plate, through the strip and into the door. This one helps hold the strip, so don't leave it out.\nPut the other through the tab, down into the top of the door.",
+   "note": "Pull the bolt's slide down, and set the bolt into the pocket from the front. Its tab drops into the notch in the top of the door.\nDrill 5/64 in pilot holes. Put one long screw through the lower end of the bolt's plate, through the strip and into the door. This one helps hold the strip, so don't leave it out.\nPut the other through the tab, down into the top of the door.",
    "moves": [
     {
      "add": [
