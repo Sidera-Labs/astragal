@@ -1,0 +1,64 @@
+{
+ "title": "Test push",
+ "format": "3.148",
+ "target": 3,
+ "body": "section_5",
+ "inputs": [
+  "section_5.length",
+  "section.lip_a",
+  "section.cap_t",
+  "section.screw_inset",
+  "section.screw_count"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d15hk3vb2166136261;axis=z;parts=2joh2,1,1 8gfov,1,0 czyni,25,3 hao0v,6,1 opphb,14,4;2joh2:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,251.2,0,0;czyni:contact=-20.6,11.1,-20.6,-20.6,-20.6,0,0,0 0,50.8,27.5,27.5,27.5,36,36,36 0,251.2,21.2,121.4,221.6,29.6,129.8,230;hao0v:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,251.2,251.2,251.2;opphb:contact=-20.6,11.1,-11.1,-11.1,-7.8,-7.8,-3,-3,1.6,1.6 0,50.8,4.8,4.8,25.7,25.7,9.5,9.5,38.4,38.4 0,251.2,0,0,238.5,238.5,12.7,12.7,251.2,251.2;czyni:material=1018 steel;2joh2:material=PLA;section_5.length=251.2219;section.lip_a=11.1125;section.cap_t=14.2875;section.screw_inset=25.4;section.screw_count=3;#=136lidk",
+  "touches": "0=1;0:czyni=1;1=1;1:czyni=1;2=1;2:czyni=1;3=0;4=0",
+  "strength": "formed=",
+  "answer": "source=d15hk3vb2166136261;axis=z;solid=624427043;strength=2757212035;up=[0,0,1];asked=1064761880;seconds=30"
+ },
+ "partBox": [
+  [-20.64,0,0],
+  [11.11,50.8,251.22]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Lower screw",
+   "faces": [
+    "door_screws hole [1,0,0] from [-10.92,29.37,23.02] to [-2.52,34.13,27.78] 0t7z-kx01-308-g6of-ux5l-@2uwf"
+   ]
+  },
+  {
+   "name": "Middle screw",
+   "faces": [
+    "door_screws hole [1,0,0] from [-10.92,29.37,123.23] to [-2.52,34.13,127.99] 0t7z-beti-308-qt8m-ux5l-@81tk"
+   ]
+  },
+  {
+   "name": "Upper screw",
+   "faces": [
+    "door_screws hole [1,0,0] from [-10.92,29.37,223.44] to [-2.52,34.13,228.2] 0t7z-bqqz-308-g6of-qt8m-@t66l"
+   ]
+  },
+  {
+   "name": "Door edge",
+   "faces": [
+    "strip flat [-1,0.07,0] from [-11.86,15,0] to [-9.74,47.48,251.22] 0t7z-ahhc-100-3cpg-@ak08"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Door pushing",
+   "faces": [
+    "strip flat [0,1,0] from [0.76,14.29,0] to [9.59,14.29,251.22] 0t7z-e7qj-100-p35j-ilbd-@sxsz"
+   ],
+   "newtons": [0,-444.822162,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "title": "Build it",
+ "about": "Print the pieces and put up the strip",
+ "show": "build",
+ "format": "3.148",
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "section.part",
+    "strike_section.part",
+    "strike_plate.part",
+    "key.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}. Have a second spool ready, since the test piece takes some too.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "Paintable filler",
+   "note": "For the joints and any screw heads that you want to hide."
+  },
+  {
+   "name": "Water-based primer and paint",
+   "note": "To match the doors."
+  },
+  {
+   "name": "Sandpaper, 120 and 220 grit"
+  }
+ ],
+ "tools": [
+  "Drill",
+  "3/32 in drill bit",
+  "#2 Phillips screwdriver",
+  "Tape measure",
+  "Pencil",
+  "Level"
+ ],
+ "inputs": [
+  "60 in <= main.total_length <= 98 in",
+  "section.screw_d = 0.1875 in",
+  "1.25 in <= section.door_t <= 1.75 in"
+ ],
+ "before": [
+  {
+   "title": "Check the length and strike height",
+   "note": "Measure the fixed door's edge from top to bottom. The strip is {main.total_length as length} long, so it should fit with a little room at each end.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nIf either is off, change Total length or Strike center before you print."
+  },
+  {
+   "title": "Print the fit test and try it",
+   "note": "It's a separate file: a 5 in slice of the strip, one strike plate and one key.\nHold the slice on the fixed door's edge and close the other door gently. The cap should lie flat on both doors, and the leg shouldn't rub.\nThe latch should drop into the plate. The plate should sit flush, and the key should slide in by hand.\nFix any size that's off before you print the rest."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "section.part",
+    "strike_section.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the strip pieces",
+     "note": "The wide face goes down on the plate, with the leg standing up. They shouldn't need supports.\nAll the parts fit on one plate. If your spool is short, split them over two prints.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Clean the ends",
+     "note": "Rub each end flat on 120 grit paper, just enough to take off any bump, so the joints close up.",
+     "do": {
+      "tool": "lapping_board",
+      "on": "strip.bottom",
+      "up": "+z"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Take off the old strip",
+   "note": "Back out its screws, and scrape the door's edge clean.\nLay the new pieces out in order. The one with the strike recess is fourth from the bottom."
+  },
+  {
+   "title": "Screw on the bottom piece",
+   "note": "Hold it tight against the fixed door, with the strike side facing the opening door. Check it with a level.\nDrill 3/32 in pilot holes through its holes, then drive the screws until they're just snug. Too tight can crack the plastic.",
+   "moves": [
+    {
+     "add": "screws_1",
+     "on": "section_1",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Add two keys and the next piece",
+   "note": "Push the keys halfway into the slots, slide the next piece down onto them, and close the gap.\nLine up the wide faces, drill the pilot holes, and screw it on.",
+   "moves": [
+    {
+     "add": "cap_key_1",
+     "on": "section_1",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_1",
+     "on": "section_1",
+     "from": "+z"
+    },
+    {
+     "add": "section_2",
+     "on": "section_1",
+     "from": "+z"
+    },
+    {
+     "add": "screws_2",
+     "on": "section_2",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Carry on through the strike piece",
+   "note": "Do the same with the third and fourth pieces. Check that the strike recess faces the latch before you drill.",
+   "moves": [
+    {
+     "add": "cap_key_2",
+     "on": "section_2",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_2",
+     "on": "section_2",
+     "from": "+z"
+    },
+    {
+     "add": "section_3",
+     "on": "section_2",
+     "from": "+z"
+    },
+    {
+     "add": "screws_3",
+     "on": "section_3",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cap_key_3",
+     "on": "section_3",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_3",
+     "on": "section_3",
+     "from": "+z"
+    },
+    {
+     "add": "section_4",
+     "on": "section_3",
+     "from": "+z"
+    },
+    {
+     "add": "screw_4_low",
+     "on": "section_4",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "screw_4_high",
+     "on": "section_4",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Screw the strike plate in",
+   "note": "Lip toward the outer edge of the leg, countersinks facing you.\nDrill 3/32 in pilot holes and use the same screws. They go through the leg and into the door.\nClose the door and check that it latches.",
+   "moves": [
+    {
+     "add": "strike_plate",
+     "on": "section_4",
+     "from": "+x"
+    },
+    {
+     "add": "strike_screw_low",
+     "on": "strike_plate",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "strike_screw_high",
+     "on": "strike_plate",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Carry on to the top",
+   "note": "Add the last four pieces the same way. If the top one is too long, trim it with a fine saw.",
+   "moves": [
+    {
+     "add": "cap_key_4",
+     "on": "section_4",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_4",
+     "on": "section_4",
+     "from": "+z"
+    },
+    {
+     "add": "section_5",
+     "on": "section_4",
+     "from": "+z"
+    },
+    {
+     "add": "screws_5",
+     "on": "section_5",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cap_key_5",
+     "on": "section_5",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_5",
+     "on": "section_5",
+     "from": "+z"
+    },
+    {
+     "add": "section_6",
+     "on": "section_5",
+     "from": "+z"
+    },
+    {
+     "add": "screws_6",
+     "on": "section_6",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cap_key_6",
+     "on": "section_6",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_6",
+     "on": "section_6",
+     "from": "+z"
+    },
+    {
+     "add": "section_7",
+     "on": "section_6",
+     "from": "+z"
+    },
+    {
+     "add": "screws_7",
+     "on": "section_7",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cap_key_7",
+     "on": "section_7",
+     "from": "+z"
+    },
+    {
+     "add": "leg_key_7",
+     "on": "section_7",
+     "from": "+z"
+    },
+    {
+     "add": "section_8",
+     "on": "section_7",
+     "from": "+z"
+    },
+    {
+     "add": "screws_8",
+     "on": "section_8",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Fill, sand and paint",
+   "note": "Fill the joints, let the filler dry, and sand with 120 then 220 grit. Prime and paint.\nKeep paint out of the latch opening.\nLook the strip over now and then, and replace any piece that cracks or droops."
+  }
+ ]
+}

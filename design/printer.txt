@@ -1,0 +1,1 @@
+{"name": "Bambu Lab H2S", "bed": [340, 320, 340]}

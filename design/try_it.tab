@@ -1,0 +1,788 @@
+{
+ "title": "Try it",
+ "about": "The door closes against the strip and latches",
+ "show": "world",
+ "format": "3.148",
+ "physics": 7,
+ "result": "simulated",
+ "place": {
+  "like": "hallway",
+  "wall": 2300
+ },
+ "scaleProp": false,
+ "let": {
+  "C": "section.cap_t",
+  "T": "section.door_t",
+  "H": "main.total_length",
+  "S": "main.strike_height",
+  "root": "section.leg_root",
+  "tall": "H + 12 mm",
+  "mid": "-(6 + T / 2)"
+ },
+ "design": {
+  "fixed": true,
+  "standIns": {
+   "section_1": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_2": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_3": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_4": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_5": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_6": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_7": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "section_8": [
+    {
+     "box": [
+      "section.cap_w",
+      "section.cap_t",
+      "H / 8"
+     ],
+     "at": [
+      "section.lip_a - section.cap_w / 2",
+      "C / 2",
+      "H / 16"
+     ]
+    },
+    {
+     "box": [
+      "root",
+      "section.total_d - C",
+      "H / 8"
+     ],
+     "at": [
+      "-root / 2",
+      "(section.total_d + C) / 2",
+      "H / 16"
+     ]
+    }
+   ],
+   "strike_plate": []
+  }
+ },
+ "props": {
+  "fixed_door": {
+   "fixed": true,
+   "material": "pine",
+   "color": "#8ea39c",
+   "finish": "matte",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      762,
+      "T - 0.6",
+      "tall - 12"
+     ],
+     "at": [
+      "-root - 0.6 - 381.0",
+      "C + T / 2 + 0.3",
+      "tall / 2 + 6"
+     ]
+    }
+   ]
+  },
+  "door": {
+   "grams": "30 lb",
+   "material": "pine",
+   "color": "#8ea39c",
+   "finish": "matte",
+   "at": [
+    775,
+    "C + T + 6",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    -35
+   ],
+   "shapes": [
+    {
+     "box": [
+      762,
+      "T",
+      "tall - 14"
+     ],
+     "at": [
+      -391.0,
+      "mid",
+      "tall / 2 + 7"
+     ]
+    },
+    {
+     "cylinder": [
+      16,
+      "tall + 34"
+     ],
+     "at": [
+      0,
+      0,
+      "(tall + 34) / 2 + 0.5"
+     ],
+     "material": "steel",
+     "color": "#a9a9a4"
+    },
+    {
+     "cylinder": [
+      62,
+      8
+     ],
+     "at": [
+      -712,
+      "mid - T / 2 - 4",
+      "S"
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      24,
+      40
+     ],
+     "at": [
+      -712,
+      "mid - T / 2 - 26",
+      "S"
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "ball": [
+      54,
+      44,
+      54
+     ],
+     "at": [
+      -712,
+      "mid - T / 2 - 52",
+      "S"
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      62,
+      8
+     ],
+     "at": [
+      -712,
+      "mid + T / 2 + 4",
+      "S"
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      24,
+      40
+     ],
+     "at": [
+      -712,
+      "mid + T / 2 + 26",
+      "S"
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "ball": [
+      54,
+      44,
+      54
+     ],
+     "at": [
+      -712,
+      "mid + T / 2 + 52",
+      "S"
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "box": [
+      13,
+      11,
+      21
+     ],
+     "round": 2,
+     "at": [
+      -778,
+      "mid + 1",
+      "S"
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "box": [
+      1.2,
+      25,
+      57
+     ],
+     "at": [
+      -772.4,
+      "mid",
+      "S"
+     ],
+     "material": "brass",
+     "color": "#b8995a",
+     "finish": "metal",
+     "ghost": true
+    }
+   ]
+  },
+  "hinges": {
+   "fixed": true,
+   "material": "steel",
+   "color": "#a9a9a4",
+   "at": [
+    775,
+    "C + T + 6",
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      20,
+      20,
+      8
+     ],
+     "at": [
+      18.4,
+      0,
+      4
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      8
+     ],
+     "at": [
+      -18.4,
+      0,
+      4
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      8
+     ],
+     "at": [
+      0,
+      18.4,
+      4
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      8
+     ],
+     "at": [
+      0,
+      -18.4,
+      4
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      18
+     ],
+     "at": [
+      18.4,
+      0,
+      "tall + 24"
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      18
+     ],
+     "at": [
+      -18.4,
+      0,
+      "tall + 24"
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      18
+     ],
+     "at": [
+      0,
+      18.4,
+      "tall + 24"
+     ]
+    },
+    {
+     "box": [
+      20,
+      20,
+      18
+     ],
+     "at": [
+      0,
+      -18.4,
+      "tall + 24"
+     ]
+    }
+   ]
+  },
+  "walls": {
+   "fixed": true,
+   "material": "plaster",
+   "color": "#dfe3df",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      900,
+      110,
+      2500
+     ],
+     "at": [
+      "-root - 762 - 455",
+      "C + 40",
+      1250
+     ]
+    },
+    {
+     "box": [
+      900,
+      110,
+      2500
+     ],
+     "at": [
+      1250,
+      "C + 40",
+      1250
+     ]
+    },
+    {
+     "box": [
+      2500,
+      110,
+      "2500 - tall - 40"
+     ],
+     "at": [
+      0,
+      "C + 40",
+      "(2500 + tall + 40) / 2"
+     ]
+    }
+   ]
+  }
+ },
+ "grips": {
+  "door": {
+   "kind": "claw",
+   "at": [
+    -712,
+    "mid + T / 2 + 52",
+    "S"
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   40,
+   9
+  ],
+  "at": [
+   30,
+   20,
+   "S"
+  ],
+  "span": 640
+ },
+ "scenes": [
+  {
+   "title": "Close it",
+   "seconds": 9,
+   "expect": [],
+   "inputs": [
+    "1.25 in <= section.door_t <= 1.75 in"
+   ],
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 2.2,
+     "push": [
+      "door",
+      -712,
+      "mid + T / 2 + 70",
+      "S"
+     ],
+     "force": [
+      0,
+      "-5 N",
+      0
+     ],
+     "ramp": 0.3,
+     "reach": 700,
+     "button": "Close the door"
+    },
+    {
+     "t": 4.2,
+     "for": 1.2,
+     "push": [
+      "door",
+      -712,
+      "mid + T / 2 + 70",
+      "S"
+     ],
+     "force": [
+      0,
+      "-100 lbf",
+      0
+     ],
+     "ramp": 0.5,
+     "button": "Shove it"
+    },
+    {
+     "t": 6.4,
+     "for": 1.4,
+     "push": [
+      "door",
+      -712,
+      "mid + T / 2 + 70",
+      "S"
+     ],
+     "force": [
+      0,
+      "6 N",
+      0
+     ],
+     "ramp": 0.3,
+     "reach": 420,
+     "button": "Open the door"
+    }
+   ]
+  },
+  {
+   "title": "From behind",
+   "seconds": 5,
+   "expect": [],
+   "inputs": [
+    "1.25 in <= section.door_t <= 1.75 in"
+   ],
+   "camera": {
+    "from": [
+     158,
+     12
+    ],
+    "at": [
+     20,
+     40,
+     "S"
+    ],
+    "span": 560
+   },
+   "props": {
+    "door": {
+     "turn": [
+      0,
+      0,
+      -62
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 3,
+     "push": [
+      "door",
+      -712,
+      "mid + T / 2 + 70",
+      "S"
+     ],
+     "force": [
+      0,
+      "-5 N",
+      0
+     ],
+     "ramp": 0.3,
+     "reach": 900,
+     "button": "Close the door"
+    }
+   ]
+  },
+  {
+   "title": "Whole strip",
+   "seconds": 6,
+   "expect": [],
+   "inputs": [
+    "1.25 in <= section.door_t <= 1.75 in"
+   ],
+   "camera": {
+    "from": [
+     24,
+     6
+    ],
+    "at": [
+     60,
+     20,
+     "tall / 2 + 40"
+    ],
+    "span": 3700
+   },
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 2.4,
+     "push": [
+      "door",
+      -712,
+      "mid + T / 2 + 70",
+      "S"
+     ],
+     "force": [
+      0,
+      "-5 N",
+      0
+     ],
+     "ramp": 0.3,
+     "reach": 700,
+     "button": "Close the door"
+    }
+   ]
+  }
+ ]
+}

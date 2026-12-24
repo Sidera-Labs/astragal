@@ -1,0 +1,56 @@
+partdown 2
+part "Strike section" {
+  material "PLA"
+  color "#f1ece1"
+  // why: the old strip split here, so this piece gets more walls and infill.
+  made by print(walls: 6, infill: 40)
+  or made by print(walls: 6, infill: 40), material "PETG"
+  or made by router, material "Pine"
+
+  param length: length = 244.475 in 101.6..317.5 "Section length"
+  param strike_z: length = 117.475 in 50.8..279.4 "Strike center, from this piece's bottom"
+  param plate_h: length = 58.7375 in 50.8..82.55 "Strike plate height"
+  param plate_w: length = 31.75 in 22.86..35.56 "Strike plate width on the leg"
+  param plate_t: length = 5.08 in 1.27..5.588 "Strike recess depth"
+  param plate_r: length = 6.35 in 0..10.16 "Strike corner radius"
+  param strike_in: length = 17.78 in 13.97..22.86 "Latch center, from the leg's edge"
+  param hole_gap: length = 42.8625 in 38.1..63.5 "Strike screw spacing"
+  param latch_h: length = 26.9875 in 19.05..38.1 "Latch opening height"
+  param latch_w: length = 17.78 in 12.7..25.4 "Latch opening width"
+
+  // why: two here, since the strike sits where the middle one would go and brings two of its own.
+  param screw_count: count = 2 in 2..3 "Door screws in this piece"
+  use plain = part("section.part", length: length, screw_count: screw_count)
+  strip = import(plain)
+
+  let edge_y = plain.total_d
+  let latch_y = edge_y - strike_in
+
+  // Recess so the strike plate sits flush. It runs out at the leg's edge, as the old one did.
+  // rough: sizes come from the photo of the old recess, to about 1/8 in.
+  sketch plate_plan on yz {
+    recess = polygon([[edge_y - plate_w, strike_z - plate_h / 2], [edge_y + 10, strike_z - plate_h / 2], [edge_y + 10, strike_z + plate_h / 2], [edge_y - plate_w, strike_z + plate_h / 2]], corner: [plate_r, 0, 0, plate_r])
+  }
+  plate_recess = cut(plate_plan, depth: plate_t)
+
+  // Right through the leg, so a full-throw latch has room.
+  // why: a hair bigger than the plate's opening, so the plate takes the latch first and the leg backs it up.
+  sketch latch_plan on yz {
+    pocket = rect(latch_w + 0.6, latch_h + 0.6, center: [latch_y, strike_z], corner: 3.048)
+  }
+  latch_pocket = cut(latch_plan)
+
+  // why: clearance holes, so the long strike screws bite the door's wood and not the plastic.
+  strike_screws = hole(plate_recess.floor, at: [[0, latch_y, strike_z - hole_gap / 2], [0, latch_y, strike_z + hole_gap / 2]], d: plain.screw_d)
+
+  frame print_bed = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame low_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame high_end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  let leg_mid = -(plain.leg_root - (plain.leg_root - plain.leg_tip) * 17.78 / (plain.total_d - plain.cap_t)) / 2
+  let screw_y = plain.cap_t + plain.door_t / 2
+  frame cap_key_seat = place(origin: [plain.lip_a - plain.cap_w / 2, plain.cap_t / 2, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame leg_key_seat = place(origin: [leg_mid, plain.cap_t + 17.78, length], z: [0, 0, 1], x: [0, 1, 0])
+  frame screw_seat_low = place(origin: [0, screw_y, plain.screw_inset], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_seat_high = place(origin: [0, screw_y, length - plain.screw_inset], z: [1, 0, 0], x: [0, 1, 0])
+  frame plate_seat = place(origin: [-plate_t, latch_y, strike_z], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,64 @@
+partdown 2
+part "Strip section" {
+  material "PLA"
+  color "#f1ece1"
+  made by print(walls: 4, infill: 20)
+  or made by print(walls: 4, infill: 20), material "PETG"
+  or made by router, material "Pine"
+
+  param length: length = 244.475 in 101.6..317.5 "Section length"
+  param cap_w: length = 31.75 in 25.4..50.8 "Cap width"
+  param cap_t: length = 14.2875 in 9.525..19.05 "Cap thickness"
+  param total_d: length = 50.8 in 44.45..63.5 "Total depth, cap plus leg"
+  param lip_a: length = 11.1125 in 6.35..19.05 "Cap overlap on the opening door"
+  param leg_root: length = 11.90625 in 8.89..15.24 "Leg thickness at the cap"
+  param leg_tip: length = 9.525 in 7.62..15.24 "Leg thickness at the tip"
+  param door_t: length = 34.925 in 31.75..44.45 "Door thickness"
+  param screw_d: length = 4.7625 in 3.175..6.35 "Screw hole"
+  param head_d: length = 9.144 in 6.35..12.7 "Screw head recess"
+  param screw_inset: length = 25.4 in 20.32..76.2 "Screws in from each end"
+  // why: with two, a hard shove on the lip came out too weak in the stress test.
+  param screw_count: count = 3 in 2..5 "Screws in each piece"
+  param key_w: length = 12.7 in 9.525..15.875 "Key width"
+  param key_t: length = 4.7625 in 3.175..6.35 "Key thickness"
+  param key_gap: length = 0.2 in 0.1..0.4 "Key slot clearance, each side"
+  param key_in: length = 13.208 in 9.525..19.05 "Key slot depth"
+
+  let bevel = 1.778
+  let edge_l = lip_a - cap_w
+  let screw_y = cap_t + door_t / 2
+  let leg_y = cap_t + 17.78
+  let leg_mid = -(leg_root - (leg_root - leg_tip) * 17.78 / (total_d - cap_t)) / 2
+
+  // The T outline, traced from the cut end. x = 0 is the face with the strike.
+  // why: the bed-side corners are 45 degree bevels, so the visible face prints without supports.
+  // rough: overlaps, leg taper and cap thickness are scaled from photos, about 1/32 in either way.
+  sketch profile on xy {
+    outline = polygon([[edge_l + bevel, 0], [lip_a - bevel, 0], [lip_a, bevel], [lip_a, cap_t], [0, cap_t], [0, total_d], [-leg_tip, total_d], [-leg_root, cap_t], [edge_l, cap_t], [edge_l, bevel]], corner: [0, 0, 0, 1.524, 0.762, 3.556, 3.556, 0.762, 1.524, 0])
+  }
+  strip = extrude(profile, length)
+
+  // Slots for the loose keys that line up one section with the next.
+  let slot_w = key_w + 2 * key_gap
+  let slot_t = key_t + 2 * key_gap
+  sketch slots_low on xy(key_in) {
+    cap_slot = rect(slot_w, slot_t, center: [lip_a - cap_w / 2, cap_t / 2])
+    leg_slot = rect(slot_t, slot_w, center: [leg_mid, leg_y])
+  }
+  key_slots_low = cut(slots_low, depth: key_in)
+  sketch slots_high on xy(length) {
+    cap_slot = rect(slot_w, slot_t, center: [lip_a - cap_w / 2, cap_t / 2])
+    leg_slot = rect(slot_t, slot_w, center: [leg_mid, leg_y])
+  }
+  key_slots_high = cut(slots_high, depth: key_in)
+
+  // Screws go through the leg into the edge of the fixed door, heads flush.
+  door_screws = hole(strip.side(edge[4]), at: plot(t, from: 0, to: 1, count: screw_count, at: [0, screw_y, screw_inset + t * (length - 2 * screw_inset)]), d: screw_d, countersink_d: head_d, countersink_angle: 82 deg)
+
+  frame print_bed = place(strip.front, at: [0, 0])
+  frame low_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame high_end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap_key_seat = place(origin: [lip_a - cap_w / 2, cap_t / 2, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame leg_key_seat = place(origin: [leg_mid, leg_y, length], z: [0, 0, 1], x: [0, 1, 0])
+  frame screw_seats = axis(door_screws, at: strip.side(edge[4]))
+}

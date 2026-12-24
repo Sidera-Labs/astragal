@@ -1,0 +1,41 @@
+partdown 2
+part "Strike plate" {
+  material "PLA"
+  color "#b89a5e"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "PETG"
+
+  use home = part("strike_section.part")
+
+  param slack: length = 0.25 in 0.1..0.6 "Gap around the plate"
+  param lip: length = 5.08 in 0..10.16 "Lip past the leg's edge"
+
+  // x runs from the cap toward the leg's edge, y runs up the door, and z faces the opening door.
+  // why: a little thinner than its recess, so it can't stand proud and rub the door.
+  let thick = home.plate_t - 0.2
+  let edge = home.strike_in
+  let tall = home.plate_h - 2 * slack
+  let back = edge - home.plate_w + slack
+
+  sketch plan on xy {
+    plate = polygon([[back, -tall / 2], [edge, -tall / 2], [edge, tall / 2], [back, tall / 2]], corner: [home.plate_r, 1.016, 1.016, home.plate_r])
+    tongue = polygon([[edge - 5, -tall / 2 + 5.08], [edge + lip, -tall / 2 + 11.43], [edge + lip, tall / 2 - 11.43], [edge - 5, tall / 2 - 5.08]], corner: [0, 3.048, 3.048, 0])
+    opening = rect(home.latch_w, home.latch_h, corner: 2.54)
+    outline = plate + tongue - opening
+  }
+  body = extrude(plan, thick)
+
+  // Ramp on the lip, so the latch rides in instead of stubbing.
+  sketch ramp on xz(-tall) {
+    wedge = polygon([[edge - 2.54, thick], [edge + lip + 1, 1], [edge + lip + 1, thick + 5], [edge - 2.54, thick + 5]])
+  }
+  lead_in = cut(ramp)
+
+  // Same #8 flat heads as the rest, flush in the plate.
+  screws = hole(body.top, at: [[0, -home.hole_gap / 2, thick], [0, home.hole_gap / 2, thick]], d: 4.7625, countersink_d: 8.89, countersink_angle: 82 deg)
+
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame back_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_low = place(origin: [0, -home.hole_gap / 2, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_high = place(origin: [0, home.hole_gap / 2, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

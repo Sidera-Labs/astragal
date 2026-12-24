@@ -1,0 +1,15 @@
+partdown 2
+part "Fit test piece" {
+  material "PLA"
+  color "#f1ece1"
+  made by print(walls: 4, infill: 20)
+
+  // A short slice of the strike section, to check on the door before printing the whole strip.
+  use full = part("strike_section.part", length: 127, strike_z: 63.5)
+  use plain = part("section.part")
+  slice = import(full)
+
+  frame print_bed = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame plate_seat = place(origin: [-full.plate_t, full.latch_y, full.strike_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame cap_key_seat = place(origin: [plain.lip_a - plain.cap_w / 2, plain.cap_t / 2, full.length], z: [0, 0, 1], x: [1, 0, 0])
+}

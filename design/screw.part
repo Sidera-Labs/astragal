@@ -1,0 +1,17 @@
+partdown 2
+part "Wood screw" {
+  material "1018 steel"
+  color "#c9a94f"
+  bought
+  designation "#8 x 1-1/2 in flat head wood screw"
+  // rough: threads left out. The shank is drawn at the thread's outer size.
+  sketch half on xz {
+    outline = polygon([[0, 0], [4.2164, 0], [4.2164, -0.254], [2.032, -2.794], [2.032, -34.29], [0, -38.1]])
+  }
+  body = revolve(half, axis: y)
+  sketch recess on xy {
+    cross = rect(4.064, 0.889) + rect(0.889, 4.064)
+  }
+  drive = cut(recess, depth: 1.778)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

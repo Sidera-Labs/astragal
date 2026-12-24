@@ -1,0 +1,51 @@
+{
+ "title": "Latch pull",
+ "format": "3.148",
+ "target": 3,
+ "body": "strike_plate",
+ "inputs": [
+  "strike_section.latch_w",
+  "strike_section.latch_h",
+  "strike_section.strike_in",
+  "strike_section.plate_t",
+  "strike_section.hole_gap"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d15hk3vb2166136261;axis=z;parts=2joh2,1,1 czyni,25,2 hao0v,7,0 opphb,14,0;2joh2:contact=-13.7,22.9,-13.7,17.8 -29.1,29.1,-29.1,29.1 0,4.9,0,4.9;czyni:contact=-13.7,22.9,-4.2,-4.2,4.2,4.2 -29.1,29.1,-25.6,17.2,-17.2,25.6 0,4.9,0,0,4.9,4.9;2joh2:material=PLA;czyni:material=1018 steel;strike_section.latch_w=17.78;strike_section.latch_h=26.9875;strike_section.strike_in=17.78;strike_section.plate_t=5.08;strike_section.hole_gap=42.8625;#=8d6azc",
+  "touches": "0=1;0:2joh2=1;0:czyni=1;1=1;1:2joh2=1;1:czyni=1;2=1;2:2joh2=1",
+  "strength": "formed=",
+  "answer": "source=d15hk3vb2166136261;axis=z;solid=3407430913;strength=3567104955;up=[0,1,0];asked=3154028455;seconds=8"
+ },
+ "partBox": [
+  [-13.72,-29.12,0],
+  [22.86,29.12,4.88]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Lower screw",
+   "faces": [
+    "screws hole [0,0,1] from [-2.38,-23.81,0] to [2.38,-19.05,2.51] 0t7z-m3x4-165-ntgi-@p8lg"
+   ]
+  },
+  {
+   "name": "Upper screw",
+   "faces": [
+    "screws hole [0,0,1] from [-2.38,19.05,0] to [2.38,23.81,2.51] 0t7z-o4ff-165-v72n-@qtuz"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Latch pulling",
+   "faces": [
+    "body flat [-1,0,0] from [8.89,-10.95,0] to [8.89,10.95,4.88] 0t7z-s0yb-100-shbk-@lect"
+   ],
+   "newtons": [444.822162,0,0],
+   "supports": false
+  }
+ ]
+}

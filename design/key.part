@@ -1,0 +1,21 @@
+partdown 2
+part "Joining key" {
+  material "PLA"
+  color "#d8cfbd"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by saw, material "Pine"
+
+  use plain = part("section.part")
+  let wide = plain.key_w
+  let thick = plain.key_t
+  let long = 25.4
+
+  sketch plan on xz { outline = rect(wide, long) }
+  key = extrude(plan, thick, both: true)
+  // Beveled ends so it starts easily, and so the first layer can't jam.
+  lead_in = chamfer(edges(key), 0.6)
+
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -thick / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+}
