@@ -26,7 +26,20 @@ Print the fit test first. Plain sections print with the wide face down. The top 
 | Strike center, from the bottom | 35-3/8 in | Tape measure photo taken square on (43-3/4 in down from the top), about 1/16 in either way |
 | Door thickness | 1-3/8 in | Assumed |
 
-Also needed: 25 #8 x 1-1/2 in and 2 #6 x 1-1/2 in flat-head wood screws, the old flush bolt, super glue gel and construction adhesive.
+## Putting it up
+
+The full steps are in `design/build_it.tab`. In short:
+
+| Piece | Held by |
+|---|---|
+| 6 plain sections | Construction adhesive on the back of the leg, one #8 screw in the middle hole, and two 2 in 18-gauge brads, each halfway between the middle hole and an end hole |
+| Strike section and strike plate | 4 #8 screws, no brads |
+| Top section | 3 #8 screws, no brads |
+| Old bolt | 2 #6 screws, no brads |
+
+Try two brads on the fit test piece first. If the plastic cracks, skip the brads and put a screw in all three holes of every plain section.
+
+Also needed: 13 #8 x 1-1/2 in flat-head wood screws, plus 12 spares in case the brads crack the test piece, 2 #6 x 1-1/2 in flat-head wood screws, 12 brads and a few to practice with, the old flush bolt, super glue gel and construction adhesive.
 
 ## Changing it
 
@@ -37,5 +50,6 @@ Also needed: 25 #8 x 1-1/2 in and 2 #6 x 1-1/2 in flat-head wood screws, the old
 - Not for fire-rated doors, and not a security part.
 - PLA softens in heat, so keep it out of hot sun.
 - The top section only just reaches the 3x target (100 lb push), and only with the screw through the lower end of the bolt's plate. Without that screw it falls to about 2.3x.
-- Strength figures in the design are simulation estimates. Slams, screw pull-out and long-term wear were not tested.
+- The plain sections rely on the glue. The estimate is about 4.6x with a full glue bond, and 1.6x, below the target, with the middle screw alone. It assumes that the glue doesn't let go, and gives the brads no credit.
+- Strength figures in the design are simulation estimates. Slams, brads, the glue bond itself, screw pull-out and long-term wear were not tested.
 - Have someone qualified check the design before it is used.

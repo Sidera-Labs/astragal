@@ -61,4 +61,6 @@ part "Strip section" {
   frame cap_key_seat = place(origin: [lip_a - cap_w / 2, cap_t / 2, length], z: [0, 0, 1], x: [1, 0, 0])
   frame leg_key_seat = place(origin: [leg_mid, leg_y, length], z: [0, 0, 1], x: [0, 1, 0])
   frame screw_seats = axis(door_screws, at: strip.side(edge[4]))
+  // The middle hole, which gets the one screw when the piece is glued and nailed.
+  frame screw_seat_mid = place(origin: [0, screw_y, length / 2], z: [1, 0, 0], x: [0, 1, 0])
 }

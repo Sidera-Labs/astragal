@@ -25,11 +25,19 @@
   },
   {
    "name": "Construction adhesive, small tube",
-   "note": "For the thin rib beside the bolt. Pick one that says it's for wood and plastic."
+   "note": "For the backs of the plain pieces, and the thin rib beside the bolt. Pick one that says it's for wood and plastic."
+  },
+  {
+   "name": "18-gauge brad nails, 2 in",
+   "note": "12 for the strip, and a few to practice with."
+  },
+  {
+   "name": "Spare #8 x 1-1/2 in flat head wood screws",
+   "note": "12, to fill every hole if the brads crack your test piece."
   },
   {
    "name": "Paintable filler",
-   "note": "For the joints and any screw heads that you want to hide."
+   "note": "For the joints, the empty screw holes, and any heads that you want to hide."
   },
   {
    "name": "Water-based primer and paint",
@@ -46,7 +54,9 @@
   "Tape measure",
   "Pencil",
   "Level",
-  "Masking tape"
+  "Masking tape",
+  "18-gauge brad nailer",
+  "Safety glasses"
  ],
  "inputs": [
   "60 in <= main.total_length <= 98 in",
@@ -62,6 +72,10 @@
   {
    "title": "Print the fit test and try it",
    "note": "It's a separate file: a 5 in slice of the strip, one strike plate and one key.\nHold the slice on the fixed door's edge and close the other door gently. The cap should lie flat on both doors, and the leg shouldn't rub.\nThe latch should drop into the plate. The plate should sit flush, and the key should slide in by hand.\nFix any size that's off before you print the rest."
+  },
+  {
+   "title": "Try the nail gun on the test piece",
+   "note": "Do this once the door fit is right, since it uses up the test piece.\nPut on safety glasses, and keep your other hand well away. A brad can curve and come out of the side.\nLay the leg of the slice flat on scrap wood and shoot two brads through it, away from the ends. Start at low pressure, and turn it up until the heads sit just flush.\nIf the plastic cracks, don't use brads. Put a screw in all three holes of every plain piece instead."
   },
   {
    "title": "Print the top piece and try the bolt",
@@ -118,24 +132,45 @@
  "steps": [
   {
    "title": "Take off the old strip",
-   "note": "Save the old top bolt, since it goes back in. Back out the strip's screws, and scrape the door's edge clean.\nLay the new pieces out in order. The one with the strike recess is fourth from the bottom."
+   "note": "Save the old top bolt, since it goes back in. Back out the strip's screws.\nScrape the door's edge clean and sand it to bare wood, because glue won't hold well on paint.\nLay the new pieces out in order. The one with the strike recess is fourth from the bottom."
   },
   {
-   "title": "Screw on the bottom piece",
-   "note": "Hold it tight against the fixed door, with the strike side facing the opening door. Check it with a level.\nDrill 3/32 in pilot holes through its holes, then drive the screws until they're just snug. Too tight can crack the plastic.",
+   "title": "Put it all up once without glue",
+   "note": "The glue is hard to undo, so check the fit first.\nFollow the steps below with the keys and screws only: no construction adhesive and no brads. Drill 3/32 in pilot holes and leave the screws just snug. Check the bottom piece with a level, since the others follow it.\nSet the bolt in as well. Then close both doors, and check that nothing rubs, the latch catches, and the bolt goes up into its hole.\nTake the pieces down again, and start over with glue."
+  },
+  {
+   "title": "Glue and nail the bottom piece",
+   "note": "Run a wavy line of construction adhesive down the back of the leg, the side that goes against the door's edge.\nPress the piece against the fixed door, with the strike side facing the opening door. Drive one screw through the middle hole into its pilot hole until it's just snug. Too tight can crack the plastic.\nCheck the piece with a level before the glue grabs.\nPut on safety glasses, and keep your other hand well away. Shoot two 2 in brads through the leg into the door's edge, each halfway between the middle hole and an end hole.\nWipe off any glue that squeezes out. The end holes stay empty.",
    "moves": [
     {
-     "add": "screws_1",
+     "add": "screw_1_mid",
      "on": "section_1",
      "from": "+x",
      "by": "screw",
      "with": "cordless"
+    },
+    {
+     "tool": "nail_gun",
+     "on": "section_1",
+     "from": "+x",
+     "at": [
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "0 * section_1.length + section.screw_inset + (section_1.length / 2 - section.screw_inset) / 2"
+      ],
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "0 * section_1.length + section_1.length / 2 + (section_1.length / 2 - section.screw_inset) / 2"
+      ]
+     ]
     }
    ]
   },
   {
    "title": "Add two keys and the next piece",
-   "note": "Push the keys halfway into the slots, slide the next piece down onto them, and close the gap.\nLine up the wide faces, drill the pilot holes, and screw it on.",
+   "note": "Run adhesive down the back of the next piece's leg.\nPush the keys halfway into the slots, slide the piece down onto them, and close the gap.\nLine up the wide faces, put in the middle screw, and shoot two brads, as before.",
    "moves": [
     {
      "add": "cap_key_1",
@@ -153,17 +188,34 @@
      "from": "+z"
     },
     {
-     "add": "screws_2",
+     "add": "screw_2_mid",
      "on": "section_2",
      "from": "+x",
      "by": "screw",
      "with": "cordless"
+    },
+    {
+     "tool": "nail_gun",
+     "on": "section_2",
+     "from": "+x",
+     "at": [
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "1 * section_1.length + section.screw_inset + (section_2.length / 2 - section.screw_inset) / 2"
+      ],
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "1 * section_1.length + section_2.length / 2 + (section_2.length / 2 - section.screw_inset) / 2"
+      ]
+     ]
     }
    ]
   },
   {
    "title": "Carry on through the strike piece",
-   "note": "Do the same with the third and fourth pieces. Check that the strike recess faces the latch before you drill.",
+   "note": "Glue and nail the third piece the same way.\nThe fourth one has the strike recess. It gets screws only: no glue and no brads. Check that the recess faces the latch, then drive its two screws.",
    "moves": [
     {
      "add": "cap_key_2",
@@ -181,11 +233,28 @@
      "from": "+z"
     },
     {
-     "add": "screws_3",
+     "add": "screw_3_mid",
      "on": "section_3",
      "from": "+x",
      "by": "screw",
      "with": "cordless"
+    },
+    {
+     "tool": "nail_gun",
+     "on": "section_3",
+     "from": "+x",
+     "at": [
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "2 * section_1.length + section.screw_inset + (section_3.length / 2 - section.screw_inset) / 2"
+      ],
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "2 * section_1.length + section_3.length / 2 + (section_3.length / 2 - section.screw_inset) / 2"
+      ]
+     ]
     },
     {
      "add": "cap_key_3",
@@ -220,7 +289,7 @@
   },
   {
    "title": "Screw the strike plate in",
-   "note": "Lip toward the outer edge of the leg, countersinks facing you.\nDrill 3/32 in pilot holes and use the same screws. They go through the leg and into the door.\nClose the door and check that it latches.",
+   "note": "Lip toward the outer edge of the leg, countersinks facing you.\nUse the same #8 screws. They go through the leg and into the door.\nClose the door and check that it latches.",
    "moves": [
     {
      "add": "strike_plate",
@@ -245,7 +314,7 @@
   },
   {
    "title": "Carry on up the door",
-   "note": "Add the next three pieces the same way.",
+   "note": "Glue and nail the next three pieces like the first ones: adhesive, the middle screw, then two brads.",
    "moves": [
     {
      "add": "cap_key_4",
@@ -263,11 +332,28 @@
      "from": "+z"
     },
     {
-     "add": "screws_5",
+     "add": "screw_5_mid",
      "on": "section_5",
      "from": "+x",
      "by": "screw",
      "with": "cordless"
+    },
+    {
+     "tool": "nail_gun",
+     "on": "section_5",
+     "from": "+x",
+     "at": [
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "4 * section_1.length + section.screw_inset + (section_5.length / 2 - section.screw_inset) / 2"
+      ],
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "4 * section_1.length + section_5.length / 2 + (section_5.length / 2 - section.screw_inset) / 2"
+      ]
+     ]
     },
     {
      "add": "cap_key_5",
@@ -285,11 +371,28 @@
      "from": "+z"
     },
     {
-     "add": "screws_6",
+     "add": "screw_6_mid",
      "on": "section_6",
      "from": "+x",
      "by": "screw",
      "with": "cordless"
+    },
+    {
+     "tool": "nail_gun",
+     "on": "section_6",
+     "from": "+x",
+     "at": [
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "5 * section_1.length + section.screw_inset + (section_6.length / 2 - section.screw_inset) / 2"
+      ],
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "5 * section_1.length + section_6.length / 2 + (section_6.length / 2 - section.screw_inset) / 2"
+      ]
+     ]
     },
     {
      "add": "cap_key_6",
@@ -307,11 +410,28 @@
      "from": "+z"
     },
     {
-     "add": "screws_7",
+     "add": "screw_7_mid",
      "on": "section_7",
      "from": "+x",
      "by": "screw",
      "with": "cordless"
+    },
+    {
+     "tool": "nail_gun",
+     "on": "section_7",
+     "from": "+x",
+     "at": [
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "6 * section_1.length + section.screw_inset + (section_7.length / 2 - section.screw_inset) / 2"
+      ],
+      [
+       0,
+       "section.cap_t + section.door_t / 2",
+       "6 * section_1.length + section_7.length / 2 + (section_7.length / 2 - section.screw_inset) / 2"
+      ]
+     ]
     }
    ]
   },
@@ -335,7 +455,7 @@
   },
   {
    "title": "Add the top piece",
-   "note": "Swing the fixed door open, so you can reach its top.\nPut construction adhesive on the back of the thin rib beside the pocket. Keep it out of the groove.\nSlide the piece down onto its keys. The leg's top should come level with the top of the door.\nDrill 3/32 in pilot holes and drive the three screws.",
+   "note": "This one gets screws in all three holes, and no brads.\nSwing the fixed door open, so you can reach its top.\nPut construction adhesive on the back of the thin rib beside the pocket. Keep it out of the groove.\nSlide the piece down onto its keys. The leg's top should come level with the top of the door. Drive the three screws.",
    "moves": [
     {
      "add": "cap_key_7",
@@ -405,14 +525,14 @@
   },
   {
    "title": "Try the bolt",
-   "note": "Leave the door open until the adhesive has set.\nThen close the fixed door and slide the bolt up into its hole in the frame. The door should stay put when you push it.\nClose the other door and check that it doesn't rub on the bolt.",
+   "note": "Leave the door open until all the adhesive has set, for as long as its label says.\nThen close the fixed door and slide the bolt up into its hole in the frame. The door should stay put when you push it.\nClose the other door and check that it doesn't rub on the bolt.",
    "show": [
     "bolt_slide"
    ]
   },
   {
    "title": "Fill, sand and paint",
-   "note": "Fill the joints, let the filler dry, and sand with 120 then 220 grit. Prime and paint.\nKeep paint out of the latch opening and off the bolt.\nLook the strip over now and then, and replace any piece that cracks or droops."
+   "note": "Fill the joints, the empty screw holes and the brad holes, let the filler dry, and sand with 120 then 220 grit. Prime and paint.\nKeep paint out of the latch opening and off the bolt.\nLook the strip over now and then, and replace any piece that cracks or droops."
   }
  ],
  "flexible": [

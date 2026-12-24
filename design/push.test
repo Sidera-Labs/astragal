@@ -1,21 +1,19 @@
 {
- "title": "Test push",
+ "title": "Push, glued",
  "format": "3.148",
  "target": 3,
  "body": "section_5",
  "inputs": [
   "section_5.length",
   "section.lip_a",
-  "section.cap_t",
-  "section.screw_inset",
-  "section.screw_count"
+  "section.cap_t"
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1siplp42166136261;axis=z;parts=2joh2,1,1 8gfov,1,0 czyni,25,3 flll8,1,0 hao0v,5,1 losb3,1,0 lwf98,1,0 opdbo,2,0 opphb,14,4 shhyb,1,0;2joh2:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,0,0;czyni:contact=-20.6,11.1,-20.6,-20.6,-20.6,0,0,0 0,50.8,27.5,27.5,27.5,36,36,36 0,243.3,21.2,117.5,213.7,29.6,125.9,222.2;hao0v:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,243.3,243.3;opphb:contact=-20.6,11.1,-11.1,-11.1,-7.8,-7.8,-3,-3,1.6,1.6 0,50.8,4.8,4.8,25.7,25.7,9.5,9.5,38.4,38.4 0,243.3,0,0,230.6,230.6,12.7,12.7,243.3,243.3;czyni:material=1018 steel;2joh2:material=PLA;section_5.length=243.3411;section.lip_a=11.1125;section.cap_t=14.2875;section.screw_inset=25.4;section.screw_count=3;#=w24139",
-  "touches": "0=1;0:czyni=1;1=1;1:czyni=1;2=1;2:czyni=1;3=0;4=0",
+  "loads": "source=d1xmqe632166136261;axis=z;parts=2joh2,1,1 8gfov,1,0 czyni,13,1 flll8,1,0 hao0v,5,1 losb3,1,0 lwf98,1,0 opdbo,2,0 opphb,14,4 shhyb,1,0;2joh2:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,0,0;czyni:contact=-20.6,11.1,-20.6,0 0,50.8,27.5,36 0,243.3,117.5,125.9;hao0v:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,243.3,243.3;opphb:contact=-20.6,11.1,-11.1,-11.1,-7.8,-7.8,-3,-3,1.6,1.6 0,50.8,4.8,4.8,25.7,25.7,9.5,9.5,38.4,38.4 0,243.3,0,0,230.6,230.6,12.7,12.7,243.3,243.3;czyni:material=1018 steel;2joh2:material=PLA;section_5.length=243.3411;section.lip_a=11.1125;section.cap_t=14.2875;#=113upif",
+  "touches": "0=1;0:czyni=1;1=0;2=0",
   "strength": "formed=",
-  "answer": "source=d1siplp42166136261;axis=z;solid=3806616878;strength=2757212035;up=[0,0,1];asked=417569598;seconds=32"
+  "answer": "source=d1xmqe632166136261;axis=z;solid=3806616878;strength=2757212035;up=[0,0,1];asked=3627670021;seconds=23"
  },
  "partBox": [
   [-20.64,0,0],
@@ -26,29 +24,16 @@
  "seconds": 0,
  "clamps": [
   {
-   "name": "Lower screw",
-   "faces": [
-    "door_screws hole [1,0,0] from [-10.92,29.37,23.02] to [-2.52,34.13,27.78] 0t7z-kx01-308-f417-a1q6-@2uwf"
-   ]
-  },
-  {
    "name": "Middle screw",
    "faces": [
     "door_screws hole [1,0,0] from [-10.92,29.37,119.29] to [-2.52,34.13,124.05] 0t7z-beti-308-qt8m-a1q6-@81tk"
    ]
   },
   {
-   "name": "Upper screw",
-   "faces": [
-    "door_screws hole [1,0,0] from [-10.92,29.37,215.56] to [-2.52,34.13,220.32] 0t7z-bqqz-308-f417-qt8m-@t66l"
-   ]
-  },
-  {
-   "name": "Door edge",
+   "name": "Glue on the leg",
    "faces": [
     "strip flat [-1,0.07,0] from [-11.86,15,0] to [-9.74,47.48,243.34] 0t7z-ahhc-100-th38-@ak08"
-   ],
-   "rests": true
+   ]
   }
  ],
  "forces": [
