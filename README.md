@@ -4,6 +4,8 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 
 ## Print files
 
+**Don't print the full set yet.** The fixed door has a bolt at its top, and this version has no opening for it. The fit test is fine to print.
+
 | File | Contents | PLA, estimated |
 |---|---|---|
 | `print/astragal-fit-test.3mf` | 5 in slice of the strip, strike plate, one key | 64 g |
