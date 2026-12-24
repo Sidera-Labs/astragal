@@ -67,7 +67,7 @@
  "before": [
   {
    "title": "Check the heights",
-   "note": "Your fixed door's edge is {main.total_length + main.leg_extra as length} from top to bottom, so the strip is made that tall. The wide cap is {main.total_length as length} long and stops {main.leg_extra as length} below the top of the door, to clear the stop on the frame.\nIn your photo the stop hangs down only about 1/8 in past the top of the door. Close the fixed door and check that it's less than {main.leg_extra as length}.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nMeasure the notch in the top of the door, where the bolt's tab sat. It's set at {top_section.tab_notch as length} deep, from your photo. Within 1/16 in either way is fine.\nIf any of these is off, change Total length, Leg above the cap, Strike center or the notch before you print."
+   "note": "Your fixed door's edge is {main.total_length + main.leg_extra as length} from top to bottom, so the strip is made that tall. The wide cap is {main.total_length as length} long and stops {main.leg_extra as length} below the top of the door, to clear the stop on the frame.\nIn your photo the stop hangs down only about 1/8 in past the top of the door. Close the fixed door and check that it's less than {main.leg_extra as length}.\nMeasure from the strip's bottom end up to the middle of the latch. The strike is set at {main.strike_height as length}.\nThe notch in the top of the door, where the bolt's tab sits, is set at {top_section.tab_notch as length} deep, as you measured.\nIf any of these is off, change Total length, Leg above the cap, Strike center or the notch before you print."
   },
   {
    "title": "Print the fit test and try it",

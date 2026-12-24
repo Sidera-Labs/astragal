@@ -14,9 +14,9 @@ part "Top section" {
   param plate_gap: length = 0.3 in 0.2..1.5 "Gap around the bolt plate"
   // why: only the thin plate needs the full width. The rest of the bolt is narrower, so the leg can stay thicker behind the plate.
   param pocket_w: length = 18.4 in 17.5..19.65 "Bolt pocket width, behind the plate"
-  // rough: scaled from a photo of the top of the door. The bolt's tab sits down in this notch, so the whole bolt sits this much lower than the door's top.
-  param tab_notch: length = 3.175 in 0..6.35 "Notch in the door's top, for the bolt's tab"
-  // why: the notch's depth is only good to about 1/16 in, so the bolt can also go this much lower.
+  // why: measured on the door. The bolt's tab sits down in this notch, so the whole bolt sits this much lower than the door's top.
+  param tab_notch: length = 4.7625 in 0..6.35 "Notch in the door's top, for the bolt's tab"
+  // why: some play, in case the notch's floor isn't even, so the bolt can also go this much lower.
   param plate_play: length = 1.5875 in 0..3.175 "Extra room under the bolt plate"
   param pocket_low: length = 132.55625 in 120..150 "Bolt pocket, down from the bolt's tab"
 
