@@ -13,6 +13,18 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 | `print/astragal-top-edge-strip.3mf` | Thin strip that is glued to the top section | |
 | `print/astragal-full-set-plate-1.3mf` and `-plate-2.3mf` | Everything: 6 plain sections, strike section, top section, edge strip, strike plate, 14 keys | 1.1 kg |
 
+If a slicer says a 3MF has no geometry data, use the plain STL copies in `print/stl/`. They're in millimetres and already the right way up, but they carry no settings, so set these by hand (0.2 mm layers, no supports):
+
+| STL | Print | Walls | Infill |
+| --- | --- | --- | --- |
+| `astragal-fit-test-piece.stl` | 1, first | 4 | 20% |
+| `astragal-joining-key.stl` | 14 | 4 | 100% |
+| `astragal-strike-plate.stl` | 1 | 5 | 100% |
+| `astragal-top-piece.stl` | 1 | 6 | 100% |
+| `astragal-top-edge-strip.stl` | 1 | 6 | 40% |
+| `astragal-strip-section.stl` | 6 | 4 | 20% |
+| `astragal-strike-section.stl` | 1 | 6 | 40% |
+
 Print the fit test first. Plain sections print with the wide face down. The top section prints solid, lying on its back with the pocket facing up, because it is much weaker face down. None should need supports. Walls and infill are set per part in the 3MF files.
 
 ## Sizes
