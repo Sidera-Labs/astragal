@@ -13,7 +13,7 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 | `print/astragal-top-edge-strip.3mf` | Thin strip that is glued to the top section | |
 | `print/astragal-full-set-plate-1.3mf` and `-plate-2.3mf` | Everything: 6 plain sections, strike section, top section, edge strip, strike plate, 14 keys | 1.1 kg |
 
-If a slicer says a 3MF has no geometry data, use the plain STL copies in `print/stl/`. They're in millimetres and already the right way up, but they carry no settings, so set these by hand (0.2 mm layers, no supports):
+If Bambu Studio says "The file does not contain any geometry data", the downloaded copy is probably incomplete, or it's a web page saved under the file's name. Download it again with GitHub's download button. These files open and slice in Bambu Studio 2.9.2 for an H2S. There are also plain STL copies in `print/stl/`. They're in millimetres and already the right way up, but they carry no settings, so set these by hand (0.2 mm layers, no supports):
 
 | STL | Print | Walls | Infill |
 | --- | --- | --- | --- |
