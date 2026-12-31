@@ -26,12 +26,9 @@ part "Top section" {
   use plain = part("section.part")
   use bolt = part("flush_bolt.part")
 
-  // Same T outline as the plain pieces. x = 0 is the face with the bolt.
+  // Same T outline as the plain pieces, both ledges included. x = 0 is the face with the bolt.
   let bevel = 1.778
-  // The leg's back face, carried on through the cap. The piece lies on it while it prints.
-  // why: laid this way, the layers run along the pull of the door, so the cap can't peel off the leg. The rest of the cap is the edge strip.
-  let slope = (plain.leg_root - plain.leg_tip) / (plain.total_d - plain.cap_t)
-  let back_0 = -plain.leg_root - slope * plain.cap_t
+  let edge_l = plain.lip_a - plain.cap_w
   let screw_y = plain.cap_t + plain.door_t / 2
   let leg_y = plain.cap_t + 17.78
   let leg_mid = -(plain.leg_root - (plain.leg_root - plain.leg_tip) * 17.78 / (plain.total_d - plain.cap_t)) / 2
@@ -45,7 +42,7 @@ part "Top section" {
   let z0 = tab_z - pocket_low
   let plate_low = tab_z + bolt.plate_t - bolt.plate_h
   sketch profile on xy {
-    outline = polygon([[back_0, 0], [plain.lip_a - bevel, 0], [plain.lip_a, bevel], [plain.lip_a, plain.cap_t], [0, plain.cap_t], [0, plain.total_d], [-plain.leg_tip, plain.total_d]], corner: [0, 0, 0, 1.524, inside_r, 3.556, 0.4])
+    outline = polygon([[edge_l + bevel, 0], [plain.lip_a - bevel, 0], [plain.lip_a, bevel], [plain.lip_a, plain.cap_t], [0, plain.cap_t], [0, plain.total_d], [-plain.leg_tip, plain.total_d], [-plain.leg_root, plain.cap_t], [edge_l, plain.cap_t], [edge_l, bevel]], corner: [0, 0, 0, 1.524, inside_r, 3.556, 3.556, 0.762, 1.524, 0])
   }
   strip = extrude(profile, leg_top)
 
@@ -84,8 +81,7 @@ part "Top section" {
   let slot_t = plain.key_t + 2 * plain.key_gap
   sketch slots_low on xy(plain.key_in) {
     cap_slot = rect(slot_w, slot_t, center: [plain.lip_a - plain.cap_w / 2, plain.cap_t / 2])
-    // why: the slot's roof runs parallel to the bed, so it prints as a short bridge with no supports.
-    leg_slot = polygon([[leg_mid - slot_t / 2, leg_y - slot_w / 2], [leg_mid + slot_t / 2, leg_y - slot_w / 2], [leg_mid + slot_t / 2 + slope * slot_w, leg_y + slot_w / 2], [leg_mid - slot_t / 2, leg_y + slot_w / 2]])
+    leg_slot = rect(slot_t, slot_w, center: [leg_mid, leg_y])
   }
   key_slots_low = cut(slots_low, depth: plain.key_in)
 
@@ -94,7 +90,8 @@ part "Top section" {
   let screw_mid = (screw_low + screw_high) / 2
   door_screws = hole(strip.near([0, screw_y, screw_low + 15]), at: [[0, screw_y, screw_low], [0, screw_y, screw_mid], [0, screw_y, screw_high]], d: plain.screw_d, countersink_d: plain.head_d, countersink_angle: 82 deg)
 
-  frame print_bed = place(origin: [back_0, 0, length / 2], z: [-1, slope, 0], x: [0, 0, 1])
+  // why: on its side, the layers run along the pull of the door, so the cap can't peel off the leg. It rests on the fixed-door ledge, with supports under the leg's back, which ends up hidden against the door.
+  frame print_bed = place(origin: [edge_l, plain.cap_t / 2, length / 2], z: [-1, 0, 0], x: [0, 0, 1])
   frame low_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_seat_low = place(origin: [0, screw_y, screw_low], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_seat_mid = place(origin: [0, screw_y, screw_mid], z: [1, 0, 0], x: [0, 1, 0])

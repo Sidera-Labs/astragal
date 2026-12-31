@@ -218,12 +218,12 @@
    "section_8": [
     {
      "box": [
-      "section.lip_a + root",
+      "section.cap_w",
       "C",
       "up"
      ],
      "at": [
-      "(section.lip_a - root) / 2",
+      "section.lip_a - section.cap_w / 2",
       "C / 2",
       "up / 2"
      ]
@@ -262,20 +262,6 @@
       "-root / 2",
       "(D + by + 10) / 2",
       "up + main.leg_extra - deep / 2"
-     ]
-    }
-   ],
-   "cap_edge": [
-    {
-     "box": [
-      "section.cap_w - section.lip_a - root - 1",
-      "C",
-      "up"
-     ],
-     "at": [
-      "-(section.cap_w - section.lip_a + root + 1) / 2",
-      "C / 2",
-      "up / 2"
      ]
     }
    ],

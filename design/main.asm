@@ -95,9 +95,6 @@ assembly "Double door T-astragal" {
   joint bolt_travel = prismatic(flush_bolt.seat, bolt_slide.seat, limit: 0..19.05, at: 19.05, same_way: true)
   // rough: the old bolt has a leaf spring that holds it where you leave it.
   physics bolt_hold = friction(bolt_travel, holds: 5 N)
-  // why: the top piece prints lying on its back, for strength, so the cap's far edge is a strip of its own.
-  use cap_edge = part("cap_edge.part", length: top_piece)
-  joint cap_edge_joint = fixed(section_8.low_end, cap_edge.low_end, same_way: true)
   use plate_screw = part("bolt_screw.part")
   joint plate_screw_joint = fixed(flush_bolt.plate_screw, plate_screw.head, same_way: true)
   use tab_screw = part("bolt_screw.part")

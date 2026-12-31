@@ -1,6 +1,6 @@
 # Printable T-astragal
 
-A replacement T-astragal for a pair of interior doors, cut into eight sections that fit a Bambu Lab H2S (340 x 320 x 340 mm) and printed in PLA. The fit test and the top piece have been printed. The fit on the doors hasn't been confirmed yet.
+A replacement T-astragal for a pair of interior doors, cut into eight sections that fit a Bambu Lab H2S (340 x 320 x 340 mm) and printed in PLA. The fit test and an earlier, two-part top piece have been printed. The fit on the doors hasn't been confirmed yet.
 
 ## Print files
 
@@ -9,11 +9,11 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 | File | Contents | PLA, estimated |
 |---|---|---|
 | `print/astragal-fit-test.3mf` | 5 in slice of the strip, strike plate, one key | 64 g |
-| `print/astragal-top-piece.3mf` | Top section with the pocket for the old bolt. One side of its wide cap is left off: that side is the edge strip | |
-| `print/astragal-top-edge-strip.3mf` | The missing side of the top section's cap, about 12 x 9/16 x 5/16 in. Glue it to the flat back of the cap | |
-| `print/astragal-full-set-plate-1.3mf` and `-plate-2.3mf` | Everything: 6 plain sections, strike section, top section, edge strip, strike plate, 14 keys | 1.1 kg |
+| `print/astragal-top-piece.3mf` | Top section, one piece with both ledges and the pocket for the old bolt. Lies on its side, with supports and a brim. **Use this one** | 303 g |
+| `print/astragal-top-piece-upright.3mf` | The same top section standing up like the other pieces, with supports. It should be less than half as strong | 292 g |
+| `print/astragal-full-set-plate-1.3mf` and `-plate-2.3mf` | Everything: 6 plain sections, strike section, top section, strike plate, 14 keys | 1.1 kg |
 
-If Bambu Studio says "The file does not contain any geometry data", the downloaded copy is probably incomplete, or it's a web page saved under the file's name. Download it again with GitHub's download button. These files open and slice in Bambu Studio 2.9.2 for an H2S. There are also plain STL copies in `print/stl/`. They're in millimetres and already the right way up, but they carry no settings, so set these by hand (0.2 mm layers, no supports):
+If Bambu Studio says "The file does not contain any geometry data", the downloaded copy is probably incomplete, or it's a web page saved under the file's name. Download it again with GitHub's download button. These files open in Bambu Studio 2.9.2 for an H2S, and all but full-set plate 1 have been sliced there as a check. Plate 1 opens, but slicing it with the new top piece wasn't finished. There are also plain STL copies in `print/stl/`. They're in millimetres and already the right way up, but they carry no settings, so set these by hand (0.2 mm layers, and supports for the top piece only):
 
 | STL | Print | Walls | Infill |
 | --- | --- | --- | --- |
@@ -21,13 +21,12 @@ If Bambu Studio says "The file does not contain any geometry data", the download
 | `astragal-joining-key.stl` | 14 | 4 | 100% |
 | `astragal-strike-plate.stl` | 1 | 5 | 100% |
 | `astragal-top-piece.stl` | 1 | 6 | 100% |
-| `astragal-top-edge-strip.stl` | 1 | 6 | 40% |
 | `astragal-strip-section.stl` | 6 | 4 | 20% |
 | `astragal-strike-section.stl` | 1 | 6 | 40% |
 
-Print the fit test first. Plain sections print with the wide face down. The top section prints solid, lying on its back with the pocket facing up, because it is much weaker face down. None should need supports. Walls and infill are set per part in the 3MF files.
+Print the fit test first. Plain sections print with the wide face down. The top section prints solid, on its side with the pocket facing up. It rests on the narrow edge of its cap, with supports under the back of the leg, so rub that face flat afterward. Only the top section needs supports. In `astragal-top-piece.3mf` it also has an 8 mm outer brim, so its ends are less likely to curl. On the full-set plate it doesn't, so add one there. Walls and infill are set per part in the 3MF files.
 
-The top section looks like an L until its edge strip is glued on. It's made in two parts so it can print lying on its back, which should make it much stronger than printing it face down.
+Supports let the top section print standing up too, but they come off afterward, and the layers then run across the thin leg beside the pocket. In the 100 lb push estimate that takes it from about 3.6x to about 1.6x, below the 3x target.
 
 ## Sizes
 
@@ -56,7 +55,7 @@ The full steps are in `design/build_it.tab`. In short:
 
 Try two brads on the fit test piece first. If the plastic cracks, skip the brads and put a screw in all three holes of every plain section.
 
-Also needed: 13 #8 x 1-1/2 in flat-head wood screws, plus 12 spares in case the brads crack the test piece, 2 #6 x 1-1/2 in flat-head wood screws, 12 brads and a few to practice with, the old flush bolt, super glue gel and construction adhesive.
+Also needed: 13 #8 x 1-1/2 in flat-head wood screws, plus 12 spares in case the brads crack the test piece, 2 #6 x 1-1/2 in flat-head wood screws, 12 brads and a few to practice with, the old flush bolt and construction adhesive.
 
 ## Changing it
 
@@ -66,7 +65,7 @@ Also needed: 13 #8 x 1-1/2 in flat-head wood screws, plus 12 spares in case the 
 
 - Not for fire-rated doors, and not a security part.
 - PLA softens in heat, so keep it out of hot sun.
-- The top section reaches about 3.1x against a 3x target (100 lb push), with or without the screw through the lower end of the bolt's plate. That is a small margin, and the screw is still needed to hold the bolt.
+- The top section, printed on its side, reaches about 3.6x against a 3x target (100 lb push), or 3.3x without the screw through the lower end of the bolt's plate. The screw is still needed to hold the bolt. Printed standing up it reaches only about 1.6x.
 - The plain sections rely on the glue. The estimate is about 4.6x with a full glue bond, and 1.6x, below the target, with the middle screw alone. It assumes that the glue doesn't let go, and gives the brads no credit.
 - Strength figures in the design are simulation estimates. Slams, brads, the glue bond itself, screw pull-out and long-term wear were not tested.
 - Have someone qualified check the design before it is used.

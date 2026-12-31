@@ -10,10 +10,10 @@
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1xmqe632166136261;axis=z;parts=2joh2,1,1 8gfov,1,0 czyni,13,1 flll8,1,0 hao0v,5,1 losb3,1,0 lwf98,1,0 opdbo,2,0 opphb,14,4 shhyb,1,0;2joh2:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,0,0;czyni:contact=-20.6,11.1,-20.6,0 0,50.8,27.5,36 0,243.3,117.5,125.9;hao0v:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,243.3,243.3;opphb:contact=-20.6,11.1,-11.1,-11.1,-7.8,-7.8,-3,-3,1.6,1.6 0,50.8,4.8,4.8,25.7,25.7,9.5,9.5,38.4,38.4 0,243.3,0,0,230.6,230.6,12.7,12.7,243.3,243.3;czyni:material=1018 steel;2joh2:material=PLA;section_5.length=243.3411;section.lip_a=11.1125;section.cap_t=14.2875;#=113upif",
+  "loads": "source=dtkz5o12166136261;axis=z;parts=2joh2,1,1 8gfov,1,0 czyni,13,1 flll8,1,0 hao0v,5,1 losb3,1,0 opdbo,2,0 opphb,14,4 shhyb,1,0;2joh2:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,0,0;czyni:contact=-20.6,11.1,-20.6,0 0,50.8,27.5,36 0,243.3,117.5,125.9;hao0v:contact=-20.6,11.1,-20.6,11.1 0,50.8,0,50.8 0,243.3,243.3,243.3;opphb:contact=-20.6,11.1,-11.1,-11.1,-7.8,-7.8,-3,-3,1.6,1.6 0,50.8,4.8,4.8,25.7,25.7,9.5,9.5,38.4,38.4 0,243.3,0,0,230.6,230.6,12.7,12.7,243.3,243.3;czyni:material=1018 steel;2joh2:material=PLA;section_5.length=243.3411;section.lip_a=11.1125;section.cap_t=14.2875;#=1bwqydn",
   "touches": "0=1;0:czyni=1;1=0;2=0",
   "strength": "formed=",
-  "answer": "source=d1xmqe632166136261;axis=z;solid=3806616878;strength=2757212035;up=[0,0,1];asked=3627670021;seconds=23"
+  "answer": "source=dtkz5o12166136261;axis=z;solid=3806616878;strength=2757212035;up=[0,0,1];asked=3627670021;seconds=20"
  },
  "partBox": [
   [-20.64,0,0],

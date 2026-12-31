@@ -10,7 +10,6 @@
     "section.part",
     "strike_section.part",
     "top_section.part",
-    "cap_edge.part",
     "strike_plate.part",
     "key.part"
    ],
@@ -18,10 +17,6 @@
    "inputs": [
     "material = PLA or PETG"
    ]
-  },
-  {
-   "name": "Super glue gel",
-   "note": "For the thin edge strip on the top piece."
   },
   {
    "name": "Construction adhesive, small tube",
@@ -54,7 +49,6 @@
   "Tape measure",
   "Pencil",
   "Level",
-  "Masking tape",
   "18-gauge brad nailer",
   "Safety glasses"
  ],
@@ -112,16 +106,15 @@
   },
   {
    "parts": [
-    "top_section.part",
-    "cap_edge.part"
+    "top_section.part"
    ],
    "inputs": [
     "method = print"
    ],
    "steps": [
     {
-     "title": "Print the top piece and its edge strip",
-     "note": "The top piece lies on its back, with the bolt's pocket facing up, and it prints solid. Keep it that way, since it's much weaker printed face down.\nThe edge strip lies on its joint face. Neither should need supports.\nRub the top piece's lower end flat on 120 grit paper, like the others.",
+     "title": "Print the top piece",
+     "note": "It lies on its side, on the narrow edge of its cap, with supports under the back of the leg. It prints solid. In your slicer, add an outer brim about 5/16 in wide, so the ends are less likely to curl.\nIt can print standing up like the others, with supports in the bolt's pocket, but then the layers run across the thin leg and it should be less than half as strong.\nPull off the supports and rub the back flat on 120 grit paper, so it sits tight against the door. Rub the lower end flat too, like the others.",
      "do": {
       "tool": "printer_3d"
      }
@@ -432,17 +425,6 @@
        "6 * section_1.length + section_7.length / 2 + (section_7.length / 2 - section.screw_inset) / 2"
       ]
      ]
-    }
-   ]
-  },
-  {
-   "title": "Glue the edge strip on",
-   "note": "Lay the top piece and its thin edge strip face down on a flat table, with their lower ends even.\nRun a line of super glue gel along the joint, press them together, and tape them until the glue sets.\nWipe off any glue that squeezes out.",
-   "moves": [
-    {
-     "add": "cap_edge",
-     "on": "section_8",
-     "from": "-x"
     }
    ]
   },
