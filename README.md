@@ -1,6 +1,6 @@
 # Printable T-astragal
 
-A replacement T-astragal for a pair of interior doors, cut into eight sections that fit a Bambu Lab H2S (340 x 320 x 340 mm) and printed in PLA. It has not been test printed yet.
+A replacement T-astragal for a pair of interior doors, cut into eight sections that fit a Bambu Lab H2S (340 x 320 x 340 mm) and printed in PLA. The fit test and the top piece have been printed. The fit on the doors hasn't been confirmed yet.
 
 ## Print files
 
@@ -9,8 +9,8 @@ A replacement T-astragal for a pair of interior doors, cut into eight sections t
 | File | Contents | PLA, estimated |
 |---|---|---|
 | `print/astragal-fit-test.3mf` | 5 in slice of the strip, strike plate, one key | 64 g |
-| `print/astragal-top-piece.3mf` | Top section with the pocket for the old bolt | |
-| `print/astragal-top-edge-strip.3mf` | Thin strip that is glued to the top section | |
+| `print/astragal-top-piece.3mf` | Top section with the pocket for the old bolt. One side of its wide cap is left off: that side is the edge strip | |
+| `print/astragal-top-edge-strip.3mf` | The missing side of the top section's cap, about 12 x 9/16 x 5/16 in. Glue it to the flat back of the cap | |
 | `print/astragal-full-set-plate-1.3mf` and `-plate-2.3mf` | Everything: 6 plain sections, strike section, top section, edge strip, strike plate, 14 keys | 1.1 kg |
 
 If Bambu Studio says "The file does not contain any geometry data", the downloaded copy is probably incomplete, or it's a web page saved under the file's name. Download it again with GitHub's download button. These files open and slice in Bambu Studio 2.9.2 for an H2S. There are also plain STL copies in `print/stl/`. They're in millimetres and already the right way up, but they carry no settings, so set these by hand (0.2 mm layers, no supports):
@@ -26,6 +26,8 @@ If Bambu Studio says "The file does not contain any geometry data", the download
 | `astragal-strike-section.stl` | 1 | 6 | 40% |
 
 Print the fit test first. Plain sections print with the wide face down. The top section prints solid, lying on its back with the pocket facing up, because it is much weaker face down. None should need supports. Walls and infill are set per part in the 3MF files.
+
+The top section looks like an L until its edge strip is glued on. It's made in two parts so it can print lying on its back, which should make it much stronger than printing it face down.
 
 ## Sizes
 
